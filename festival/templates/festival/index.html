@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visions Pralay 2026–27 — The Beginning Beyond The End</title>
+  <meta name="description" content="SIES Visions 2026–27 — Pralay: The Beginning Beyond The End. Explore events, the team, partners, and our visionary tale." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <link rel="stylesheet" href="{% static 'festival/css/style.css' %}" />
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain"></div>
+  <div class="dm" id="dm">0 m</div>
+
+  <!-- Preloader (Transparent Cutout Pralay Logo) -->
+  <div id="ld">
+    <img src="{% static 'festival/assets/logos/pralay-logo.png' %}" alt="Visions Pralay" />
+    <p>Pralay is awakening</p>
+  </div>
+
+  <!-- Centered Split Navbar -->
+  <nav class="nav">
+    <button class="tg" id="tg" aria-label="Menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9b95a" stroke-width="1.6">
+        <path d="M3 7h18M3 12h18M3 17h18" />
+      </svg>
+    </button>
+
+    <ul class="l">
+      <li><button class="nl act" data-r="home">Home</button></li>
+      <li><button class="nl" data-r="events">Events</button></li>
+      <li><button class="nl" data-r="partners">Partners</button></li>
+    </ul>
+
+    <a class="brand" href="#v-home" data-r="home" aria-label="Visions Shell Logo">
+      <img id="nav-crest-img" alt="Visions Nautilus Shell Logo" />
+      <svg viewBox="0 0 100 100" fill="none">
+        <defs>
+          <linearGradient id="cg" x1="10" y1="10" x2="90" y2="90">
+            <stop stop-color="#4deeea" />
+            <stop offset="1" stop-color="#e9b95a" />
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="44" stroke="url(#cg)" stroke-opacity=".5" />
+        <path d="M50 50C52 46 57 47 57 52C57 59 48 62 43 57C36 50 39 38 49 35C62 32 72 44 68 58C64 73 45 79 32 70C18 59 20 35 36 24C55 12 82 24 84 49"
+              stroke="url(#cg)" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="50" cy="50" r="3.5" fill="#e9b95a" />
+      </svg>
+    </a>
+
+    <ul class="r">
+      <li><button class="nl" data-r="team">The Team</button></li>
+      <li><button class="nl" data-r="tale">The Visionary Tale</button></li>
+      <li><button class="nl" data-r="contact">Reach Out</button></li>
+      <li class="dd" id="dd">
+        <button class="nl" id="ddb" type="button">Archives ▾</button>
+        <div>
+          <a href="https://siesvisions.com/" target="_blank" rel="noopener">Visions 2025-26 · Brahmand</a>
+          <a href="https://visions20242025.siesvisions.com/" target="_blank" rel="noopener">Visions 2024-25</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="dr" id="dr">
+    <button class="nl" data-r="home">Home</button>
+    <button class="nl" data-r="events">Events</button>
+    <button class="nl" data-r="partners">Partners</button>
+    <button class="nl" data-r="team">The Team</button>
+    <button class="nl" data-r="tale">The Visionary Tale</button>
+    <button class="nl" data-r="contact">Reach Out</button>
+  </div>
+
+  <main>
+    <!-- =======================================================
+         HOME VIEW
+         ======================================================= -->
+    <div class="view on" id="v-home">
+      <section class="hero">
+        <div class="eb">SIES College · Sion · 2026–27</div>
+        <div class="hero-emblem" id="logo" aria-label="Visions Pralay — The Beginning Beyond The End">
+          <img class="hero-custom-png" id="hero-custom-png" alt="Visions Pralay — The Beginning Beyond The End" />
+          <svg class="pralay-svg" viewBox="0 0 1000 415" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VISIONS PRALAY — The Beginning Beyond The End">
+            <defs>
+              <linearGradient id="stoneGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f7e3b0" />
+                <stop offset="28%" stop-color="#b99b72" />
+                <stop offset="52%" stop-color="#f6b447" />
+                <stop offset="72%" stop-color="#6b563c" />
+                <stop offset="100%" stop-color="#d4b078" />
+              </linearGradient>
+
+              <linearGradient id="cyanEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9ff9ff" />
+                <stop offset="50%" stop-color="#38d9f5" />
+                <stop offset="100%" stop-color="#0ea5b7" />
+              </linearGradient>
+
+              <radialGradient id="emberGlow" cx="50%" cy="55%" r="55%">
+                <stop offset="0%" stop-color="#ffcf6b" stop-opacity=".95" />
+                <stop offset="55%" stop-color="#d97706" stop-opacity=".4" />
+                <stop offset="100%" stop-color="#020a14" stop-opacity="0" />
+              </radialGradient>
+
+              <radialGradient id="shellGrad" cx="50%" cy="50%" r="52%">
+                <stop offset="0%" stop-color="#ffd984" />
+                <stop offset="18%" stop-color="#4deeea" />
+                <stop offset="52%" stop-color="#0d4f9c" />
+                <stop offset="85%" stop-color="#05234d" />
+                <stop offset="100%" stop-color="#7ef9ff" />
+              </radialGradient>
+
+              <linearGradient id="pralayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="45%" stop-color="#9beeff" />
+                <stop offset="78%" stop-color="#43b5c9" />
+                <stop offset="100%" stop-color="#d4b982" />
+              </linearGradient>
+
+              <linearGradient id="tagGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b99a6a" />
+                <stop offset="50%" stop-color="#fbf0d2" />
+                <stop offset="100%" stop-color="#b99a6a" />
+              </linearGradient>
+
+              <filter id="chisel" x="-10%" y="-15%" width="120%" height="130%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="7" result="noise" />
+                <feColorMatrix type="matrix" values="0 0 0 0 .9  0 0 0 0 .7  0 0 0 0 .45  0 0 0 .22 0" in="noise" result="grain" />
+                <feComposite in="grain" in2="SourceAlpha" operator="in" result="maskedGrain" />
+                <feBlend in="SourceGraphic" in2="maskedGrain" mode="overlay" result="textured" />
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.8" />
+              </filter>
+
+              <filter id="cyanAura" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <ellipse cx="500" cy="186" rx="340" ry="125" fill="url(#emberGlow)" opacity=".32" />
+
+            <g filter="url(#chisel)">
+              <g fill="none" stroke="url(#cyanEdge)" stroke-width="4.5" stroke-linejoin="round" opacity=".88">
+                <text x="140" y="248" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="168" text-anchor="middle">V</text>
+                <text x="226" y="240" font-family="'Cinzel',serif" font-weight="700" font-size="112" text-anchor="middle">I</text>
+                <text x="302" y="244" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="136" text-anchor="middle">S</text>
+                <text x="376" y="240" font-family="'Cinzel',serif" font-weight="700" font-size="112" text-anchor="middle">I</text>
+                <text x="676" y="246" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="146" text-anchor="middle">N</text>
+                <text x="822" y="252" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="172" text-anchor="middle">S</text>
+              </g>
+
+              <g fill="url(#stoneGold)" stroke="#241a10" stroke-width="1.2">
+                <text x="140" y="248" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="168" text-anchor="middle">V</text>
+                <text x="226" y="240" font-family="'Cinzel',serif" font-weight="700" font-size="112" text-anchor="middle">I</text>
+                <text x="302" y="244" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="136" text-anchor="middle">S</text>
+                <text x="376" y="240" font-family="'Cinzel',serif" font-weight="700" font-size="112" text-anchor="middle">I</text>
+                <text x="676" y="246" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="146" text-anchor="middle">N</text>
+                <text x="822" y="252" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="172" text-anchor="middle">S</text>
+              </g>
+
+              <g stroke="url(#cyanEdge)" stroke-width="2.2">
+                <path d="M206 96 C228 108, 240 122, 232 144 C250 126, 252 100, 224 82 Z" fill="url(#stoneGold)" />
+                <path d="M356 96 C378 108, 390 122, 382 144 C400 126, 402 100, 374 82 Z" fill="url(#stoneGold)" />
+              </g>
+            </g>
+
+            <g id="nautilus-o" class="naut-spin" filter="url(#cyanAura)"></g>
+
+            <g stroke="url(#cyanEdge)" fill="#b9f3ff" stroke-width="1.3" filter="url(#cyanAura)">
+              <path d="M122 313 L268 313 L282 301 L296 313 L282 325 L268 313 M282 293 L285 310 L302 313 L285 316 L282 333 L279 316 L262 313 L279 310 Z" opacity=".88" />
+              <path d="M878 313 L732 313 L718 301 L704 313 L718 325 L732 313 M718 293 L721 310 L738 313 L721 316 L718 333 L715 316 L698 313 L715 310 Z" opacity=".88" />
+            </g>
+
+            <text x="500" y="330" text-anchor="middle" font-family="'Cinzel',serif" font-weight="700" font-size="58" letter-spacing="14"
+                  fill="url(#pralayGrad)" stroke="#0d3b52" stroke-width="1" filter="url(#cyanAura)">PRALAY</text>
+
+            <text x="500" y="376" text-anchor="middle" font-family="'Cinzel',serif" font-weight="600" font-size="18.5" letter-spacing="7"
+                  fill="url(#tagGrad)">THE BEGINNING BEYOND THE END</text>
+          </svg>
+        </div>
+        <a class="sh" href="#arches"><span>Descend</span><i></i></a>
+      </section>
+
+      <section class="ar" id="arches"></section>
+
+      <section class="cinema-wrap fr rv" id="cinema-wrap"></section>
+
+      <div class="rl rv">
+        <button class="btn" id="rules" type="button">Rules &amp; Regulations</button>
+        &nbsp;
+        <button class="btn" id="broch" type="button">Brochure</button>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         EVENTS VIEW
+         ======================================================= -->
+    <div class="view" id="v-events">
+      <div class="ph">
+        <div class="eb">2026–27</div>
+        <h1 class="metal mw">Events &amp; Eliminations</h1>
+        <p>Competitions, eliminations and main-stage finales of Visions: Pralay.</p>
+      </div>
+      <div class="fl">
+        <button class="pill act" data-f="all" type="button">All</button>
+        <button class="pill" data-f="d1" type="button">Elims Day 1</button>
+        <button class="pill" data-f="d2" type="button">Elims Day 2</button>
+        <button class="pill" data-f="fin" type="button">Grand Finale</button>
+      </div>
+      <div class="ev" id="ev"></div>
+    </div>
+
+    <!-- =======================================================
+         THE VISIONARY TALE VIEW
+         ======================================================= -->
+    <div class="view" id="v-tale">
+      <div class="ph">
+        <div class="eb">2026–27</div>
+        <h1 class="metal mw">The Visionary Tale</h1>
+        <p>Where student spirit becomes an enduring legacy.</p>
+      </div>
+      <div class="tw" id="tale-cards"></div>
+    </div>
+
+    <!-- =======================================================
+         PARTNERS VIEW
+         ======================================================= -->
+    <div class="view" id="v-partners">
+      <div class="ph">
+        <div class="eb">2026–27</div>
+        <h1 class="metal mw">Our Partners</h1>
+        <p>Brands and organisations powering the tide of Pralay.</p>
+      </div>
+      <div class="gr" id="partners-grid"></div>
+      <div class="rl"><button class="btn" data-r="contact" type="button">Partner With Visions</button></div>
+    </div>
+
+    <!-- =======================================================
+         THE TEAM VIEW
+         ======================================================= -->
+    <div class="view" id="v-team">
+      <div class="ph">
+        <div class="eb">2026–27</div>
+        <h1 class="metal mw">The Team</h1>
+        <p>The student-driven committee behind Visions: Pralay.</p>
+      </div>
+      <div class="gr" id="team-grid"></div>
+    </div>
+
+    <!-- =======================================================
+         REACH OUT VIEW
+         ======================================================= -->
+    <div class="view" id="v-contact">
+      <div class="ph">
+        <div class="eb">SIES ASCS · Sion (W)</div>
+        <h1 class="metal mw">Reach Out</h1>
+        <p>Contingent queries, rulebooks or partnerships — write to us.</p>
+      </div>
+      <div class="gr">
+        <div class="fr cd tl rv">
+          <div class="eb">Official Mail</div>
+          <h3>siesvisions@gmail.com</h3>
+          <p>Contingent inquiries and sponsorship proposals.</p>
+          <a class="btn" href="mailto:siesvisions@gmail.com">Send Email</a>
+        </div>
+        <div class="fr cd tl rv">
+          <div class="eb">Campus</div>
+          <h3>SIES ASCS, Sion West</h3>
+          <p>Plot 71/72, Jain Society, Sion (W), Mumbai — 400022.</p>
+          <a class="btn" href="https://siesascs.edu.in/" target="_blank" rel="noopener">College Portal</a>
+        </div>
+        <div class="fr cd tl rv">
+          <div class="eb">Social</div>
+          <h3>@siesvisions</h3>
+          <p>Theme reveals, elimination slots and behind-the-scenes updates.</p>
+          <a class="btn" href="https://www.instagram.com/siesvisions" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; SIES ASCS &middot; <a href="https://siesascs.edu.in/" target="_blank" rel="noopener">Visit SIES</a><br />
+    Visions: Pralay — The Beginning Beyond The End
+  </footer>
+
+  <div class="mo" id="mo" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="fr">
+      <h3 class="metal" id="mt"></h3>
+      <ul id="mb"></ul>
+      <button class="btn" id="mx" type="button">Close</button>
+    </div>
+  </div>
+
+  {{ static_base|json_script:"festival-static-base" }}
+  <script type="module" src="{% static 'festival/js/main.js' %}"></script>
+
+</body>
+</html>

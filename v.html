@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visions Pralay 2026–27 — The Beginning Beyond The End</title>
+  <meta name="description" content="SIES Visions 2026–27 — Pralay: The Beginning Beyond The End. Explore events, the team, partners, and our visionary tale." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <style>
+    :root {
+      --c: #4deeea;
+      --g: #e9b95a;
+      --bz: #b99a6a;
+      --ink: #020a14;
+      --tx: #dbe7f3;
+      --mu: #8fa5bd;
+      --f: 'Cinzel', serif;
+      --d: 'Cinzel Decorative', serif;
+      --b: 'Cormorant Garamond', serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--ink); scroll-behavior: smooth; }
+    body {
+      font-family: var(--f);
+      color: var(--tx);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    /* WebGL Canvas, Film Grain & Cursor Ripple */
+    #gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; }
+    .grain {
+      position: fixed; inset: 0; z-index: 60; pointer-events: none;
+      opacity: .08; mix-blend-mode: overlay;
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+    .ring {
+      position: fixed; width: 8px; height: 8px; margin: -4px;
+      border: 1px solid var(--c); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      animation: rg .9s ease-out forwards;
+    }
+    @keyframes rg { to { transform: scale(9); opacity: 0; } }
+
+    /* =========================================================
+       PRELOADER
+       ========================================================= */
+    #ld {
+      position: fixed; inset: 0; z-index: 9000;
+      background: radial-gradient(circle, #06223a, #01050b 80%);
+      display: grid; place-content: center; justify-items: center; gap: 22px;
+      transition: opacity 1.1s, visibility 1.1s;
+    }
+    #ld.out { opacity: 0; visibility: hidden; pointer-events: none; }
+    #ld img {
+      width: min(360px, 78vw);
+      height: auto;
+      filter: drop-shadow(0 0 26px rgba(77, 238, 234, .45));
+      animation: br 3.6s ease-in-out infinite;
+    }
+    #ld p {
+      letter-spacing: .5em; font-size: .74rem;
+      color: var(--bz); text-transform: uppercase;
+      animation: br 3.6s ease-in-out infinite;
+    }
+    @keyframes br { 50% { transform: scale(1.05); filter: brightness(1.28); } }
+
+    /* =========================================================
+       CENTERED SPLIT NAVBAR
+       ========================================================= */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; height: 80px; z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(#020a14eb, #020a1430);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #e9b95a22;
+    }
+    .nav ul { list-style: none; display: flex; gap: 2.1rem; width: 44%; position: relative; }
+    .nl {
+      padding: .4rem 0; font-size: .74rem; letter-spacing: .22em;
+      text-transform: uppercase; color: #a9bdd2; position: relative;
+      transition: color .3s; white-space: nowrap;
+    }
+    .nl::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--g), transparent);
+      transform: scaleX(0); transition: transform .4s;
+    }
+    .nl:hover, .nl.act { color: #fff; }
+    .nl:hover::after, .nl.act::after { transform: scaleX(1); }
+    .nav .l { justify-content: flex-end; padding-right: 5rem; }
+    .nav .r { padding-left: 5rem; }
+
+    .brand {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      display: grid; place-items: center;
+      transition: transform .6s;
+    }
+    .brand:hover { transform: translate(-50%, -50%) scale(1.08); }
+    .brand svg { width: 52px; height: 52px; filter: drop-shadow(0 0 10px #4deeea77); transition: transform .6s; }
+    .brand:hover svg { transform: rotate(40deg); }
+    .brand img {
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 12px #4deeea88);
+      transition: transform .6s ease, filter .4s ease;
+      display: none;
+    }
+    .brand:hover img.ready { transform: rotate(25deg) scale(1.04); filter: drop-shadow(0 0 16px #e9b95a99); }
+    .brand img.ready { display: block; }
+    .brand img.ready + svg { display: none; }
+
+    .dd { position: relative; }
+    .dd div {
+      position: absolute; top: 150%; left: 0; min-width: 225px;
+      background: #030d1bf5; border: 1px solid #e9b95a44; padding: .5rem 0; display: none;
+    }
+    .dd.open div { display: block; }
+    .dd a { display: block; padding: .6rem 1.2rem; color: #c5d4e5; text-decoration: none; font-size: .78rem; }
+    .dd a:hover { color: var(--g); background: #4deeea12; }
+
+    .tg {
+      display: none; position: absolute; left: 1rem; width: 42px; height: 40px;
+      border: 1px solid #e9b95a55; align-items: center; justify-content: center;
+    }
+    .dr {
+      display: none; position: fixed; top: 80px; left: 0; right: 0; z-index: 99;
+      background: #020a14f7; padding: 1.5rem; flex-direction: column; align-items: center;
+      gap: 1rem; border-bottom: 1px solid #e9b95a33;
+    }
+    .dr.open { display: flex; }
+
+    .dm {
+      position: fixed; right: 16px; top: 50%; transform: translateY(-50%);
+      writing-mode: vertical-rl; font-size: .62rem; letter-spacing: .35em;
+      color: var(--mu); z-index: 40; display: flex; align-items: center; gap: 12px;
+      pointer-events: none;
+    }
+    .dm::before { content: ""; width: 1px; height: 90px; background: linear-gradient(transparent, var(--g)); }
+
+    /* =========================================================
+       SHARED COMPONENTS & FRAMES
+       ========================================================= */
+    .view { display: none; }
+    .view.on { display: block; animation: vin .9s cubic-bezier(.2, .8, .2, 1); }
+    @keyframes vin { from { opacity: 0; filter: blur(12px); transform: translateY(20px); } }
+    main { flex: 1; }
+
+    .metal {
+      font-family: var(--d);
+      background: linear-gradient(180deg, #fbf0d2 5%, #b99a6a 45%, #5d4d38 56%, #e2c98f 95%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .mw { filter: drop-shadow(0 0 14px #4deeea40) drop-shadow(0 2px 0 #00000080); }
+    .eb { font-size: .7rem; letter-spacing: .5em; text-transform: uppercase; color: var(--g); }
+    .rv { opacity: 0; filter: blur(10px); transform: translateY(34px); transition: 1.2s cubic-bezier(.2, .8, .2, 1); }
+    .rv.in { opacity: 1; filter: none; transform: none; }
+
+    .fr {
+      position: relative;
+      background: linear-gradient(160deg, #061a2fb8, #020a14d9);
+      border: 1px solid #e9b95a47;
+      backdrop-filter: blur(8px);
+    }
+    .fr::before {
+      content: ""; position: absolute; inset: 7px;
+      border: 1px solid #4deeea22; pointer-events: none; z-index: 3;
+    }
+
+    .sc {
+      background-image:
+        radial-gradient(circle at 50% 100%, transparent 58%, #e9b95a2e 60%, transparent 64%),
+        radial-gradient(circle at 50% 100%, transparent 58%, #e9b95a2e 60%, transparent 64%);
+      background-size: 26px 26px; background-position: 0 0, 13px 13px;
+    }
+
+    .tl { transition: transform .25s ease-out; transform-style: preserve-3d; }
+    .tl::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), #ffffff22, transparent 45%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .tl:hover::after { opacity: 1; }
+
+    .btn {
+      display: inline-block; padding: .85rem 2rem; border: 1px solid var(--g); color: var(--g);
+      font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; text-decoration: none;
+      position: relative; overflow: hidden; transition: color .4s;
+    }
+    .btn::before {
+      content: ""; position: absolute; inset: 0; background: var(--g);
+      transform: translateY(101%); transition: transform .45s; z-index: -1;
+    }
+    .btn:hover { color: var(--ink); }
+    .btn:hover::before { transform: none; }
+
+    .ph { padding: 10rem 1.5rem 3rem; text-align: center; max-width: 900px; margin: 0 auto; }
+    .ph h1 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); margin: 1rem 0; }
+    .ph p { font-family: var(--b); font-size: 1.4rem; font-style: italic; color: #b8c9db; }
+
+    .gr {
+      width: min(1180px, calc(100% - 2.5rem));
+      margin: 2rem auto 6rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 2rem;
+    }
+    .cd { padding: 2.2rem 1.8rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .cd .n { font-family: var(--d); font-size: 2.2rem; color: var(--g); opacity: .82; }
+    .cd h3 { font-size: 1.1rem; margin: .6rem 0; letter-spacing: .06em; }
+    .cd p { font-family: var(--b); font-size: 1.2rem; color: #b8c9db; line-height: 1.5; }
+    .cd .btn { margin-top: 1.4rem; }
+
+    .slot-hint {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem;
+      padding: 1rem; text-align: center; pointer-events: none;
+      color: rgba(143, 165, 189, 0.52);
+      font-size: .58rem; letter-spacing: .24em; text-transform: uppercase;
+    }
+    .slot-hint code {
+      font-family: monospace; font-size: .68rem; letter-spacing: .06em;
+      text-transform: none; color: rgba(233, 185, 90, 0.65);
+    }
+
+    /* =========================================================
+       HOME VIEW — HERO, MARQUEE, MANIFESTO, ARCHES & CINEMA
+       ========================================================= */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 90px 1rem 3rem; position: relative; text-align: center;
+    }
+    .hero-emblem {
+      width: min(940px, 95vw);
+      transition: transform .3s ease-out;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .hero-emblem svg.pralay-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, .65)) drop-shadow(0 0 38px rgba(0, 229, 255, .2));
+    }
+    .hero-emblem img.hero-custom-png {
+      width: min(940px, 95vw);
+      height: auto;
+      display: none;
+      filter: drop-shadow(0 16px 34px rgba(0, 0, 0, .7)) drop-shadow(0 0 34px rgba(0, 229, 255, .28));
+    }
+    .hero-emblem img.hero-custom-png.ready { display: block; }
+    .hero-emblem img.hero-custom-png.ready + svg.pralay-svg { display: none; }
+    .naut-spin {
+      transform-origin: 506px 186px;
+      animation: nautPulse 8s ease-in-out infinite;
+    }
+    @keyframes nautPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 18px rgba(77, 238, 234, .5)); }
+      50% { transform: scale(1.03) rotate(4deg); filter: drop-shadow(0 0 30px rgba(77, 238, 234, .85)); }
+    }
+    .hero .eb { margin-bottom: .75rem; }
+    .sh {
+      position: absolute; bottom: 2rem; display: flex; flex-direction: column;
+      align-items: center; gap: .6rem; font-size: .66rem; letter-spacing: .4em;
+      color: var(--mu); text-decoration: none; text-transform: uppercase;
+    }
+    .sh i { width: 1px; height: 46px; background: linear-gradient(var(--c), transparent); animation: pl 2.2s infinite; }
+    @keyframes pl { 50% { opacity: .3; transform: scaleY(.6); } }
+
+    .mq { overflow: hidden; border-block: 1px solid #e9b95a30; padding: 1rem 0; margin: 2rem 0; }
+    .mq div { display: flex; width: max-content; animation: mq 50s linear infinite; }
+    .mq span {
+      font-family: var(--d); font-size: clamp(2rem, 5vw, 4rem);
+      padding-right: 3rem; color: transparent; -webkit-text-stroke: 1px #b99a6a99; white-space: nowrap;
+    }
+    @keyframes mq { to { transform: translateX(-50%); } }
+
+    .mani {
+      max-width: 1000px; margin: 0 auto; padding: 14vh 1.5rem;
+      font-family: var(--b); font-style: italic;
+      font-size: clamp(2rem, 5vw, 4.1rem); line-height: 1.18; color: #d6e4f2;
+    }
+    .mani em { color: var(--g); }
+    .mani small {
+      display: block; margin-top: 2rem; font-family: var(--f); font-style: normal;
+      font-size: .8rem; letter-spacing: .3em; color: var(--mu);
+    }
+
+    .ar {
+      width: min(1200px, calc(100% - 2.5rem));
+      margin: 0 auto 5.5rem;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem;
+      perspective: 1200px;
+    }
+    .arch {
+      height: 550px; border-radius: 230px 230px 4px 4px;
+      padding: 4.5rem 1.6rem 2.2rem;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; justify-content: flex-end; overflow: hidden;
+    }
+    .arch::before { border-radius: 222px 222px 0 0; }
+    .arch > * { position: relative; z-index: 2; transform: translateZ(40px); }
+    .arch .sc {
+      position: absolute; inset: 0; opacity: .68; transform: none; z-index: 1;
+      -webkit-mask-image: linear-gradient(#000, transparent 78%);
+      mask-image: linear-gradient(#000, transparent 78%);
+    }
+    .arch-media {
+      position: absolute; inset: 0; z-index: 0; transform: none;
+      overflow: hidden; border-radius: 230px 230px 4px 4px;
+    }
+    .arch-media img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transition: opacity 1.4s ease, transform 9s ease;
+    }
+    .arch-media img.show { opacity: .62; transform: scale(1.06); }
+    .arch-media::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(2, 10, 20, .25) 0%, rgba(2, 10, 20, .72) 58%, rgba(2, 10, 20, .96) 100%);
+    }
+    .arch .slot-hint { justify-content: flex-start; padding-top: 6.5rem; }
+    .arch .n { font-family: var(--d); font-size: 4.2rem; line-height: 1; color: var(--g); text-shadow: 0 0 30px #e9b95a80; }
+    .arch h3 { font-size: 1.5rem; letter-spacing: .16em; margin: .9rem 0 .5rem; text-transform: uppercase; }
+    .arch p { font-family: var(--b); font-size: 1.2rem; color: #b8c9db; margin-bottom: 1.4rem; }
+
+    .cinema-wrap {
+      width: min(1020px, calc(100% - 2.5rem));
+      margin: 0 auto 4.5rem;
+      padding: 1.1rem;
+    }
+    .cinema-stage {
+      position: relative; aspect-ratio: 16 / 9; width: 100%;
+      overflow: hidden; background: radial-gradient(circle at 50% 35%, #072844, #020a14 82%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+    }
+    .cinema-stage iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2;
+    }
+    .cinema-placeholder h3 { font-size: clamp(1.4rem, 3vw, 2.2rem); margin: .65rem 0; }
+    .cinema-placeholder p { font-family: var(--b); font-size: 1.25rem; color: #b8c9db; max-width: 560px; }
+
+    .rl { text-align: center; padding-bottom: 6.5rem; }
+
+    /* =========================================================
+       EVENTS VIEW — 3D FLIP CARDS WITH BANNER IMAGES
+       ========================================================= */
+    .fl { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-bottom: 2rem; }
+    .pill {
+      padding: .6rem 1.4rem; border: 1px solid #e9b95a55; font-size: .68rem;
+      letter-spacing: .25em; text-transform: uppercase; color: var(--g); transition: .3s;
+    }
+    .pill.act, .pill:hover { background: var(--g); color: var(--ink); }
+
+    .ev { width: min(1220px, calc(100% - 2.5rem)); margin: 0 auto 6rem; }
+    .ev h3 { text-align: center; margin: 3rem 0 2rem; font-size: 1.5rem; letter-spacing: .3em; font-weight: 400; }
+    .eg { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; perspective: 1200px; }
+
+    .fc { height: 380px; cursor: pointer; }
+    .fi { position: relative; width: 100%; height: 100%; transition: transform .9s cubic-bezier(.2, .8, .2, 1); transform-style: preserve-3d; }
+    .fc.flip .fi { transform: rotateY(180deg); }
+    .ff, .fb {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .fb { transform: rotateY(180deg); padding: 2rem; justify-content: space-between; background: linear-gradient(160deg, #0a2a40, #020a14); }
+
+    .bn {
+      height: 160px; position: relative; display: flex; align-items: flex-end;
+      padding: 1rem 1.4rem; overflow: hidden;
+    }
+    .bn img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+      transition: transform .7s ease;
+    }
+    .fc:hover .bn img { transform: scale(1.06); }
+    .bn::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(2, 10, 20, .15), #020a14f4);
+    }
+    .bn span { position: relative; z-index: 2; font-size: .66rem; letter-spacing: .3em; text-transform: uppercase; color: var(--g); }
+    .fb2 { padding: 1.2rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+    .fb2 h4 { font-size: 1.12rem; margin-bottom: .6rem; line-height: 1.3; }
+    .fb2 div { font-family: var(--b); font-size: 1.15rem; color: #b8c9db; }
+    .hn { font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--c); }
+    .fb h5 {
+      color: var(--g); font-size: .9rem; letter-spacing: .2em; text-transform: uppercase;
+      border-bottom: 1px solid #e9b95a40; padding-bottom: .5rem; margin-bottom: .8rem;
+    }
+    .fb p { font-family: var(--b); font-size: 1.15rem; line-height: 1.45; margin-bottom: .4rem; }
+    .fb b { font-family: var(--f); font-size: .72rem; color: var(--c); letter-spacing: .1em; }
+
+    /* =========================================================
+       TALE VIEW — CROSSFADING PHOTO STACKS + WIDE CAMPUS PHOTO
+       ========================================================= */
+    .tw { width: min(980px, calc(100% - 2.5rem)); margin: 0 auto 6rem; display: grid; gap: 3rem; }
+    .tw article { padding: 2.6rem; }
+    .tale-stack {
+      position: relative; width: 100%; height: 320px; margin-bottom: 2rem;
+      overflow: hidden; border: 1px solid #e9b95a40;
+      background: radial-gradient(circle at 50% 40%, #07223a, #020a14);
+    }
+    .tale-stack img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transition: opacity 1.4s ease;
+    }
+    .tale-stack img.show { opacity: 1; }
+    .tw h3 { font-family: var(--d); font-size: clamp(1.4rem, 3vw, 2.1rem); margin-bottom: 1.2rem; color: #fff; }
+    .tw p { font-family: var(--b); font-size: 1.3rem; line-height: 1.75; color: #c9d8e8; margin-bottom: 1rem; }
+    .tw p:first-of-type::first-letter {
+      font-family: var(--d); font-size: 3.6rem; float: left; line-height: .9;
+      padding: .3rem .6rem 0 0; color: var(--g);
+    }
+
+    /* =========================================================
+       PARTNERS & TEAM — LOGO PEDESTALS & PORTRAIT FRAMES
+       ========================================================= */
+    .sp-logo-box {
+      width: 100%; height: 110px; margin-bottom: 1.2rem;
+      border: 1px solid #4deeea28; background: rgba(255, 255, 255, 0.03);
+      display: grid; place-items: center; padding: .9rem; position: relative; overflow: hidden;
+    }
+    .sp-logo-box img { max-width: 100%; max-height: 82px; object-fit: contain; position: relative; z-index: 2; }
+
+    .tm-avatar {
+      width: 104px; height: 104px; border-radius: 50%; margin: 0 auto 1.1rem;
+      border: 1.5px solid #e9b95a77; overflow: hidden; position: relative;
+      background: radial-gradient(circle, #0a2a47, #020a14);
+      display: grid; place-items: center;
+    }
+    .tm-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+
+    /* =========================================================
+       MODAL & FOOTER
+       ========================================================= */
+    .mo {
+      position: fixed; inset: 0; z-index: 5000; background: #01050cd9;
+      backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 1.2rem;
+    }
+    .mo.open { display: flex; }
+    .mo .fr { width: min(740px, 100%); max-height: 86vh; overflow: auto; padding: 2.4rem; }
+    .mo h3 { font-family: var(--d); font-size: 1.6rem; margin-bottom: 1.4rem; }
+    .mo li {
+      list-style: none; padding-left: 1.7rem; position: relative; margin-bottom: .8rem;
+      font-family: var(--b); font-size: 1.2rem; line-height: 1.45; color: #d3e0ee;
+    }
+    .mo li::before { content: "✦"; position: absolute; left: 0; color: var(--c); }
+    .mo .btn { margin-top: 1rem; }
+
+    footer {
+      padding: 2rem 1.5rem; text-align: center; border-top: 1px solid #e9b95a30;
+      background: #01060ccc; font-size: .7rem; letter-spacing: .25em;
+      color: var(--mu); text-transform: uppercase; line-height: 2.2;
+    }
+    footer a { color: var(--c); }
+
+    @media (max-width: 991px) {
+      .nav ul { display: none; }
+      .tg { display: flex; }
+      .ar { grid-template-columns: 1fr; max-width: 420px; }
+      .dm { display: none; }
+      .tale-stack { height: 220px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rv { transition: none; }
+      .mq div { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain"></div>
+  <div class="dm" id="dm">0 m</div>
+
+  <!-- Preloader (Transparent Cutout Pralay Logo) -->
+  <div id="ld">
+    <img src="assets/pralay-logo.png" alt="Visions Pralay" />
+    <p>Pralay is awakening</p>
+  </div>
+
+  <!-- Centered Split Navbar -->
+  <nav class="nav">
+    <button class="tg" id="tg" aria-label="Menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9b95a" stroke-width="1.6">
+        <path d="M3 7h18M3 12h18M3 17h18" />
+      </svg>
+    </button>
+
+    <ul class="l">
+      <li><button class="nl act" data-r="home">Home</button></li>
+      <li><button class="nl" data-r="events">Events</button></li>
+      <li><button class="nl" data-r="partners">Partners</button></li>
+    </ul>
+
+    <a class="brand" href="#v-home" data-r="home" aria-label="Visions Shell Logo">
+      <img id="nav-crest-img" alt="Visions Nautilus Shell Logo" />
+      <svg viewBox="0 0 100 100" fill="none">
+        <defs>
+          <linearGradient id="cg" x1="10" y1="10" x2="90" y2="90">
+            <stop stop-color="#4deeea" />
+            <stop offset="1" stop-color="#e9b95a" />
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="44" stroke="url(#cg)" stroke-opacity=".5" />
+        <path d="M50 50C52 46 57 47 57 52C57 59 48 62 43 57C36 50 39 38 49 35C62 32 72 44 68 58C64 73 45 79 32 70C18 59 20 35 36 24C55 12 82 24 84 49"
+              stroke="url(#cg)" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="50" cy="50" r="3.5" fill="#e9b95a" />
+      </svg>
+    </a>
+
+    <ul class="r">
+      <li><button class="nl" data-r="team">The Team</button></li>
+      <li><button class="nl" data-r="tale">The Visionary Tale</button></li>
+      <li><button class="nl" data-r="contact">Reach Out</button></li>
+      <li class="dd" id="dd">
+        <button class="nl" id="ddb" type="button">Archives ▾</button>
+        <div>
+          <a href="https://siesvisions.com/" target="_blank" rel="noopener">Visions 2025-26 · Brahmand</a>
+          <a href="https://visions20242025.siesvisions.com/" target="_blank" rel="noopener">Visions 2024-25</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="dr" id="dr">
+    <button class="nl" data-r="home">Home</button>
+    <button class="nl" data-r="events">Events</button>
+    <button class="nl" data-r="partners">Partners</button>
+    <button class="nl" data-r="team">The Team</button>
+    <button class="nl" data-r="tale">The Visionary Tale</button>
+    <button class="nl" data-r="contact">Reach Out</button>
+  </div>
+
+  <main>
+    <!-- =======================================================
+         HOME VIEW
+         ======================================================= -->
+    <div class="view on" id="v-home">
+      <section class="hero">
+        <div class="eb">SIES College · Sion · 2026–27</div>
+        <div class="hero-emblem" id="logo" aria-label="Visions Pralay — The Beginning Beyond The End">
+          <img class="hero-custom-png" id="hero-custom-png" alt="Visions Pralay — The Beginning Beyond The End" />
+          <svg class="pralay-svg" viewBox="0 0 1000 415" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VISIONS PRALAY — The Beginning Beyond The End">
+            <defs>
+              <linearGradient id="stoneGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f7e3b0" />
+                <stop offset="28%" stop-color="#b99b72" />
+                <stop offset="52%" stop-color="#f6b447" />
+                <stop offset="72%" stop-color="#6b563c" />
+                <stop offset="100%" stop-color="#d4b078" />
+              </linearGradient>
+
+              <linearGradient id="cyanEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9ff9ff" />
+                <stop offset="50%" stop-color="#38d9f5" />
+                <stop offset="100%" stop-color="#0ea5b7" />
+              </linearGradient>
+
+              <radialGradient id="emberGlow" cx="50%" cy="55%" r="55%">
+                <stop offset="0%" stop-color="#ffcf6b" stop-opacity=".95" />
+                <stop offset="55%" stop-color="#d97706" stop-opacity=".4" />
+                <stop offset="100%" stop-color="#020a14" stop-opacity="0" />
+              </radialGradient>
+
+              <radialGradient id="shellGrad" cx="50%" cy="50%" r="52%">
+                <stop offset="0%" stop-color="#ffd984" />
+                <stop offset="18%" stop-color="#4deeea" />
+                <stop offset="52%" stop-color="#0d4f9c" />
+                <stop offset="85%" stop-color="#05234d" />
+                <stop offset="100%" stop-color="#7ef9ff" />
+              </radialGradient>
+
+              <linearGradient id="pralayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="45%" stop-color="#9beeff" />
+                <stop offset="78%" stop-color="#43b5c9" />
+                <stop offset="100%" stop-color="#d4b982" />
+              </linearGradient>
+
+              <linearGradient id="tagGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b99a6a" />
+                <stop offset="50%" stop-color="#fbf0d2" />
+                <stop offset="100%" stop-color="#b99a6a" />
+              </linearGradient>
+
+              <filter id="chisel" x="-10%" y="-15%" width="120%" height="130%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="7" result="noise" />
+                <feColorMatrix type="matrix" values="0 0 0 0 .9  0 0 0 0 .7  0 0 0 0 .45  0 0 0 .22 0" in="noise" result="grain" />
+                <feComposite in="grain" in2="SourceAlpha" operator="in" result="maskedGrain" />
+                <feBlend in="SourceGraphic" in2="maskedGrain" mode="overlay" result="textured" />
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.8" />
+              </filter>
+
+              <filter id="cyanAura" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <ellipse cx="500" cy="186" rx="340" ry="125" fill="url(#emberGlow)" opacity=".32" />
+
+            <g filter="url(#chisel)">
+              <g fill="none" stroke="url(#cyanEdge)" stroke-width="4.5" stroke-linejoin="round" opacity=".88">
+                <text x="140" y="248" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="168" text-anchor="middle">V</text>
+                <text x="226" y="240" font-family="'Cinzel',serif" font-weight="700" font-size="112" text-anchor="middle">I</text>
+                <text x="302" y="244" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="136" text-anchor="middle">S</text>
+                <text x="376" y="240" font-family="'Cinzel',serif" font-weight="700" font-size="112" text-anchor="middle">I</text>
+                <text x="676" y="246" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="146" text-anchor="middle">N</text>
+                <text x="822" y="252" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="172" text-anchor="middle">S</text>
+              </g>
+
+              <g fill="url(#stoneGold)" stroke="#241a10" stroke-width="1.2">
+                <text x="140" y="248" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="168" text-anchor="middle">V</text>
+                <text x="226" y="240" font-family="'Cinzel',serif" font-weight="700" font-size="112" text-anchor="middle">I</text>
+                <text x="302" y="244" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="136" text-anchor="middle">S</text>
+                <text x="376" y="240" font-family="'Cinzel',serif" font-weight="700" font-size="112" text-anchor="middle">I</text>
+                <text x="676" y="246" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="146" text-anchor="middle">N</text>
+                <text x="822" y="252" font-family="'Cinzel Decorative','Cinzel',serif" font-weight="900" font-size="172" text-anchor="middle">S</text>
+              </g>
+
+              <g stroke="url(#cyanEdge)" stroke-width="2.2">
+                <path d="M206 96 C228 108, 240 122, 232 144 C250 126, 252 100, 224 82 Z" fill="url(#stoneGold)" />
+                <path d="M356 96 C378 108, 390 122, 382 144 C400 126, 402 100, 374 82 Z" fill="url(#stoneGold)" />
+              </g>
+            </g>
+
+            <g id="nautilus-o" class="naut-spin" filter="url(#cyanAura)"></g>
+
+            <g stroke="url(#cyanEdge)" fill="#b9f3ff" stroke-width="1.3" filter="url(#cyanAura)">
+              <path d="M122 313 L268 313 L282 301 L296 313 L282 325 L268 313 M282 293 L285 310 L302 313 L285 316 L282 333 L279 316 L262 313 L279 310 Z" opacity=".88" />
+              <path d="M878 313 L732 313 L718 301 L704 313 L718 325 L732 313 M718 293 L721 310 L738 313 L721 316 L718 333 L715 316 L698 313 L715 310 Z" opacity=".88" />
+            </g>
+
+            <text x="500" y="330" text-anchor="middle" font-family="'Cinzel',serif" font-weight="700" font-size="58" letter-spacing="14"
+                  fill="url(#pralayGrad)" stroke="#0d3b52" stroke-width="1" filter="url(#cyanAura)">PRALAY</text>
+
+            <text x="500" y="376" text-anchor="middle" font-family="'Cinzel',serif" font-weight="600" font-size="18.5" letter-spacing="7"
+                  fill="url(#tagGrad)">THE BEGINNING BEYOND THE END</text>
+          </svg>
+        </div>
+        <a class="sh" href="#arches"><span>Descend</span><i></i></a>
+      </section>
+
+      <section class="ar" id="arches"></section>
+
+      <section class="cinema-wrap fr rv" id="cinema-wrap"></section>
+
+      <div class="rl rv">
+        <button class="btn" id="rules" type="button">Rules &amp; Regulations</button>
+        &nbsp;
+        <button class="btn" id="broch" type="button">Brochure</button>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         EVENTS VIEW
+         ======================================================= -->
+    <div class="view" id="v-events">
+      <div class="ph">
+        <div class="eb">2026–27</div>
+        <h1 class="metal mw">Events &amp; Eliminations</h1>
+        <p>Competitions, eliminations and main-stage finales of Visions: Pralay.</p>
+      </div>
+      <div class="fl">
+        <button class="pill act" data-f="all" type="button">All</button>
+        <button class="pill" data-f="d1" type="button">Elims Day 1</button>
+        <button class="pill" data-f="d2" type="button">Elims Day 2</button>
+        <button class="pill" data-f="fin" type="button">Grand Finale</button>
+      </div>
+      <div class="ev" id="ev"></div>
+    </div>
+
+    <!-- =======================================================
+         THE VISIONARY TALE VIEW
+         ======================================================= -->
+    <div class="view" id="v-tale">
+      <div class="ph">
+        <div class="eb">2026–27</div>
+        <h1 class="metal mw">The Visionary Tale</h1>
+        <p>Where student spirit becomes an enduring legacy.</p>
+      </div>
+      <div class="tw" id="tale-cards"></div>
+    </div>
+
+    <!-- =======================================================
+         PARTNERS VIEW
+         ======================================================= -->
+    <div class="view" id="v-partners">
+      <div class="ph">
+        <div class="eb">2026–27</div>
+        <h1 class="metal mw">Our Partners</h1>
+        <p>Brands and organisations powering the tide of Pralay.</p>
+      </div>
+      <div class="gr" id="partners-grid"></div>
+      <div class="rl"><button class="btn" data-r="contact" type="button">Partner With Visions</button></div>
+    </div>
+
+    <!-- =======================================================
+         THE TEAM VIEW
+         ======================================================= -->
+    <div class="view" id="v-team">
+      <div class="ph">
+        <div class="eb">2026–27</div>
+        <h1 class="metal mw">The Team</h1>
+        <p>The student-driven committee behind Visions: Pralay.</p>
+      </div>
+      <div class="gr" id="team-grid"></div>
+    </div>
+
+    <!-- =======================================================
+         REACH OUT VIEW
+         ======================================================= -->
+    <div class="view" id="v-contact">
+      <div class="ph">
+        <div class="eb">SIES ASCS · Sion (W)</div>
+        <h1 class="metal mw">Reach Out</h1>
+        <p>Contingent queries, rulebooks or partnerships — write to us.</p>
+      </div>
+      <div class="gr">
+        <div class="fr cd tl rv">
+          <div class="eb">Official Mail</div>
+          <h3>siesvisions@gmail.com</h3>
+          <p>Contingent inquiries and sponsorship proposals.</p>
+          <a class="btn" href="mailto:siesvisions@gmail.com">Send Email</a>
+        </div>
+        <div class="fr cd tl rv">
+          <div class="eb">Campus</div>
+          <h3>SIES ASCS, Sion West</h3>
+          <p>Plot 71/72, Jain Society, Sion (W), Mumbai — 400022.</p>
+          <a class="btn" href="https://siesascs.edu.in/" target="_blank" rel="noopener">College Portal</a>
+        </div>
+        <div class="fr cd tl rv">
+          <div class="eb">Social</div>
+          <h3>@siesvisions</h3>
+          <p>Theme reveals, elimination slots and behind-the-scenes updates.</p>
+          <a class="btn" href="https://www.instagram.com/siesvisions" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; SIES ASCS &middot; <a href="https://siesascs.edu.in/" target="_blank" rel="noopener">Visit SIES</a><br />
+    Visions: Pralay — The Beginning Beyond The End
+  </footer>
+
+  <div class="mo" id="mo" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="fr">
+      <h3 class="metal" id="mt"></h3>
+      <ul id="mb"></ul>
+      <button class="btn" id="mx" type="button">Close</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const FEST_CONFIG = {
+        logos: {
+          customHeroPng: "assets/pralay-logo.png",
+          navCrest: "assets/shell-logo.png"
+        },
+
+        themeVideoUrl: "",
+        brochurePdf: "",
+
+        arches: [
+          {
+            roman: "I",
+            title: "Events",
+            desc: "Music, dance, strategy and art — forged in the abyss.",
+            route: "events",
+            images: ["assets/explore/events.jpg"],
+            slotLabel: "assets/explore/events.jpg"
+          },
+          {
+            roman: "II",
+            title: "The Team",
+            desc: "The student visionaries steering Visions from concept to crest.",
+            route: "team",
+            images: [
+              "assets/explore/team-1.jpg",
+              "assets/explore/team-2.jpg",
+              "assets/explore/team-3.jpg",
+              "assets/explore/team-4.jpg"
+            ],
+            slotLabel: "assets/explore/team-1..4.jpg"
+          },
+          {
+            roman: "III",
+            title: "The Tale",
+            desc: "What lies in the beginning beyond the end? Read the legend.",
+            route: "tale",
+            images: ["assets/explore/tale.jpg"],
+            slotLabel: "assets/explore/tale.jpg"
+          }
+        ],
+
+        taleSections: [
+          {
+            title: "Visions: Where Student Spirit Becomes a Legacy",
+            images: [
+              "assets/tale/tale-1.jpg",
+              "assets/tale/tale-2.jpg",
+              "assets/tale/tale-3.jpg",
+              "assets/tale/tale-4.jpg",
+              "assets/tale/tale-5.jpg"
+            ],
+            slotLabel: "assets/tale/tale-1..5.jpg",
+            paragraphs: [
+              "Visions stands as the enduring flagship inter-college festival of SIES College of Arts, Science, and Commerce — decades of student leadership, creativity, and excellence passed down through generations, turning our Sion campus into a confluence of culture and collaboration.",
+              "Entirely student-driven, it honours its rich history while forging the future of Mumbai's inter-collegiate festivities."
+            ]
+          },
+          {
+            title: "Pralay: The Beginning Beyond The End",
+            images: ["assets/tale/pralay-1.jpg", "assets/tale/pralay-2.jpg"],
+            slotLabel: "assets/tale/pralay-1..2.jpg",
+            paragraphs: [
+              "After <em>Brahmand</em> awakened the universe within through the five elements, this year's theme looks toward the cosmic tide that resets the horizon. In ancient philosophy, Pralay is not finality — it is the sacred pause between eras where stagnation dissolves and pure potential rises.",
+              "Fractured stone gleaming with molten gold and a luminous nautilus spiral at its core: Pralay celebrates rebirth through craft. Every performance, debate, and design becomes the wave that carves a new beginning."
+            ]
+          },
+          {
+            title: "SIES College of Arts, Science & Commerce (Sion, W)",
+            images: ["assets/tale/sies-campus.jpg"],
+            slotLabel: "assets/tale/sies-campus.jpg",
+            paragraphs: [
+              "Established in 1960 and affiliated with the University of Mumbai, SIES ASCS (Autonomous) is celebrated for academic distinction and cultural vibrancy — creating a nurturing home for holistic leadership, artistry, and collaboration."
+            ]
+          }
+        ],
+
+        events: [
+          { day: "d1", cat: "Business Pitching", title: "Share Market Tank", time: "9:00–11:30 AM", venue: "Auditorium", desc: "A pitching arena where teams trade, bluff and survive a market crisis.", elig: "Teams of 2", prize: "Certificates & trophies", img: "assets/events/share-market.jpg", hue: 200 },
+          { day: "d1", cat: "Fine Arts", title: "Rang Riti · Rangoli", time: "9:00 AM–12:00 PM", venue: "Passage", desc: "Freehand rangoli of sacred spirals, symmetry and colour.", elig: "Open to all", prize: "Certificates & trophies", img: "assets/events/rang-riti.jpg", hue: 190 },
+          { day: "d1", cat: "Fine Arts", title: "Canvas Ratha · Painting", time: "9:00 AM–12:30 PM", venue: "Room 4", desc: "Live painting on the theme of Pralay.", elig: "Open to all", prize: "Certificates & trophies", img: "assets/events/canvas-ratha.jpg", hue: 210 },
+          { day: "d1", cat: "Performing Arts", title: "Nakshatra · Group Dance", time: "11:00 AM–2:30 PM", venue: "Room 2", desc: "Elimination round of formations and tidal storytelling.", elig: "Teams of 4–10", prize: "Main Stage finals slot", img: "assets/events/nakshatra.jpg", hue: 185 },
+          { day: "d2", cat: "Media", title: "Pralay Capture · Photowalk", time: "9:30 AM–1:00 PM", venue: "Quadrangle", desc: "Prompt-driven photowalk: light, shadow and a 3-shot story.", elig: "Individual", prize: "Certificates & trophies", img: "assets/events/photowalk.jpg", hue: 205 },
+          { day: "d2", cat: "Performing Arts", title: "Tarana · Solo Singing", time: "11:00 AM–3:00 PM", venue: "Auditorium", desc: "Four live minutes, classical to contemporary.", elig: "Solo, valid College ID", prize: "Trophy & finals slot", img: "assets/events/tarana.jpg", hue: 195 },
+          { day: "d2", cat: "Literary & Quiz", title: "Trivia Arena", time: "1:30–4:00 PM", venue: "AV Room", desc: "Written prelims, then a live buzzer round.", elig: "Teams of 2", prize: "Certificates & trophies", img: "assets/events/trivia.jpg", hue: 215 },
+          { day: "fin", cat: "Flagship Stage", title: "Nakshatra & Tarana Finals", time: "3:30–7:00 PM", venue: "Main Stage", desc: "Top qualifiers clash for the Pralay crown.", elig: "Qualified finalists", prize: "Grand trophy & cash", img: "assets/events/finals.jpg", hue: 40 },
+          { day: "fin", cat: "Flagship Stage", title: "Vogue Abyss · Fashion", time: "5:30–8:00 PM", venue: "Main Stage", desc: "Runway couture of bioluminescence, bronze and rebirth.", elig: "Teams of 8–12", prize: "Grand trophy & Best Designer", img: "assets/events/fashion.jpg", hue: 35 }
+        ],
+
+        partners: [
+          { tier: "Title Sponsor", name: "Title Partner Slot", desc: "Naming rights, main-stage branding and campus-wide digital integration.", logo: "assets/sponsors/title-sponsor.png", url: "" },
+          { tier: "Powered By", name: "Co-Sponsor Slot", desc: "Co-branded arena presence across eliminations and finals.", logo: "assets/sponsors/powered-by.png", url: "" },
+          { tier: "Youth & Media", name: "Media Partner Slot", desc: "Coverage, reels, interviews and outreach across Mumbai.", logo: "assets/sponsors/media-partner.png", url: "" },
+          { tier: "Hospitality & F&B", name: "Stall Partner Slot", desc: "Courtyard stalls and refreshment zones on all festival days.", logo: "assets/sponsors/food-partner.png", url: "" }
+        ],
+
+        team: [
+          { roman: "I", role: "Executive Core", name: "Chairperson & Vice-Chairs", desc: "Institutional coordination, festival vision and leadership.", photo: "assets/team/core.jpg" },
+          { roman: "II", role: "Portfolio", name: "Events & Performing Arts", desc: "Rules, judging panels, auditions and main-stage choreography.", photo: "assets/team/events-head.jpg" },
+          { roman: "III", role: "Portfolio", name: "Technical & Web Design", desc: "The Pralay digital experience, portals and audio-visual production.", photo: "assets/team/tech-head.jpg" },
+          { roman: "IV", role: "Portfolio", name: "PR, Marketing & Sponsors", desc: "Inter-collegiate contingents and brand partnerships.", photo: "assets/team/pr-head.jpg" },
+          { roman: "V", role: "Portfolio", name: "Creatives & Fine Arts", desc: "Installations, thematic decor and the Pralay visual identity.", photo: "assets/team/creatives-head.jpg" },
+          { roman: "VI", role: "Portfolio", name: "Logistics & Security", desc: "Venue operations, crowd flow and campus hospitality.", photo: "assets/team/logistics-head.jpg" }
+        ]
+      };
+
+      const $ = s => document.querySelector(s);
+      const $$ = s => [...document.querySelectorAll(s)];
+      const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let mx = 0, my = 0, home = true;
+
+      if (FEST_CONFIG.logos.customHeroPng) {
+        const hp = $("#hero-custom-png");
+        hp.onload = () => hp.classList.add("ready");
+        hp.src = FEST_CONFIG.logos.customHeroPng;
+      }
+      if (FEST_CONFIG.logos.navCrest) {
+        const nc = $("#nav-crest-img");
+        nc.onload = () => nc.classList.add("ready");
+        nc.src = FEST_CONFIG.logos.navCrest;
+      }
+
+      (() => {
+        const g = $("#nautilus-o");
+        if (!g) return;
+        const cx = 506, cy = 186, outerR = 96, innerR = 80, lobes = 16;
+        let scallopPath = "";
+        for (let i = 0; i < lobes; i++) {
+          const a1 = (i / lobes) * Math.PI * 2;
+          const aMid = ((i + 0.5) / lobes) * Math.PI * 2;
+          const a2 = ((i + 1) / lobes) * Math.PI * 2;
+          const x1 = cx + Math.cos(a1) * outerR, y1 = cy + Math.sin(a1) * outerR;
+          const xm = cx + Math.cos(aMid) * innerR, ym = cy + Math.sin(aMid) * innerR;
+          const x2 = cx + Math.cos(a2) * outerR, y2 = cy + Math.sin(a2) * outerR;
+          scallopPath += (i === 0 ? `M${x1.toFixed(1)} ${y1.toFixed(1)} ` : "") +
+            `Q${xm.toFixed(1)} ${ym.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)} `;
+        }
+        scallopPath += "Z";
+
+        let ribs = "";
+        for (let i = 0; i < 24; i++) {
+          const a = (i / 24) * Math.PI * 2;
+          const x1 = cx + Math.cos(a) * 18, y1 = cy + Math.sin(a) * 18;
+          const xc = cx + Math.cos(a + 0.28) * 58, yc = cy + Math.sin(a + 0.28) * 58;
+          const x2 = cx + Math.cos(a + 0.12) * 90, y2 = cy + Math.sin(a + 0.12) * 90;
+          ribs += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${xc.toFixed(1)} ${yc.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${i % 3 === 0 ? '#ffd166' : '#7ef9ff'}" stroke-opacity=".5" stroke-width="${i % 3 === 0 ? 1.5 : 1}" fill="none"/>`;
+        }
+
+        let spiral = "";
+        for (let k = 0; k <= 140; k++) {
+          const t = (k / 140) * 5.2 * Math.PI;
+          const r = 2.2 * Math.exp(0.205 * t);
+          const px = cx + Math.cos(t) * r, py = cy + Math.sin(t) * r;
+          spiral += (k === 0 ? "M" : "L") + px.toFixed(1) + " " + py.toFixed(1) + " ";
+        }
+
+        let droplets = "";
+        for (let d = 0; d < 18; d++) {
+          const a = (d / 18) * Math.PI * 2 + 0.2;
+          const dist = 108 + (d % 3) * 9;
+          droplets += `<circle cx="${(cx + Math.cos(a) * dist).toFixed(1)}" cy="${(cy + Math.sin(a) * dist).toFixed(1)}" r="${(1.2 + (d % 3) * 0.9).toFixed(1)}" fill="${d % 4 === 0 ? '#ffd166' : '#9ff9ff'}" opacity=".85"/>`;
+        }
+
+        g.innerHTML = `
+          <circle cx="${cx}" cy="${cy}" r="108" fill="#031530" fill-opacity=".45"/>
+          <path d="${scallopPath}" fill="url(#shellGrad)" stroke="#8ef7ff" stroke-width="2.4"/>
+          <circle cx="${cx}" cy="${cy}" r="74" fill="none" stroke="#4deeea" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          ${ribs}
+          <path d="${spiral}" stroke="#ffe29a" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <circle cx="${cx}" cy="${cy}" r="5.5" fill="#fff6d6"/>
+          ${droplets}
+        `;
+      })();
+
+      addEventListener("pointermove", e => {
+        mx = e.clientX / innerWidth - .5;
+        my = e.clientY / innerHeight - .5;
+      }, { passive: true });
+
+      addEventListener("click", e => {
+        const r = document.createElement("i");
+        r.className = "ring";
+        r.style.left = e.clientX + "px";
+        r.style.top = e.clientY + "px";
+        document.body.append(r);
+        setTimeout(() => r.remove(), 900);
+      });
+
+      addEventListener("load", () => setTimeout(() => $("#ld").classList.add("out"), 1350));
+
+      function wireStack(containerEl) {
+        const imgs = [...containerEl.querySelectorAll("img[data-src]")];
+        const hint = containerEl.querySelector(".slot-hint");
+        if (!imgs.length) return;
+
+        let loadedCount = 0;
+        let checked = 0;
+        const loadedImgs = [];
+
+        imgs.forEach(img => {
+          img.onload = () => {
+            loadedCount++;
+            checked++;
+            loadedImgs.push(img);
+            if (hint) hint.style.display = "none";
+            if (loadedImgs.length === 1) img.classList.add("show");
+          };
+          img.onerror = () => {
+            checked++;
+            img.remove();
+            if (checked === imgs.length && loadedCount === 0 && hint) {
+              hint.style.display = "flex";
+            }
+          };
+          img.src = img.dataset.src;
+        });
+
+        setInterval(() => {
+          if (loadedImgs.length < 2) return;
+          const activeIdx = loadedImgs.findIndex(i => i.classList.contains("show"));
+          const nextIdx = (activeIdx + 1) % loadedImgs.length;
+          if (activeIdx >= 0) loadedImgs[activeIdx].classList.remove("show");
+          loadedImgs[nextIdx].classList.add("show");
+        }, 4200);
+      }
+
+      const io = new IntersectionObserver(a => a.forEach(x => {
+        if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); }
+      }), { threshold: .12 });
+
+      function wire(root) {
+        root.querySelectorAll(".rv:not(.in)").forEach(e => io.observe(e));
+        if (RM) return;
+        root.querySelectorAll(".tl:not([data-t])").forEach(el => {
+          el.dataset.t = 1;
+          el.addEventListener("pointermove", e => {
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - .5;
+            const y = (e.clientY - r.top) / r.height - .5;
+            el.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+            el.style.setProperty("--gx", x * 100 + 50 + "%");
+            el.style.setProperty("--gy", y * 100 + 50 + "%");
+          });
+          el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+        });
+      }
+
+      const archesEl = $("#arches");
+      archesEl.innerHTML = FEST_CONFIG.arches.map((a, idx) => `
+        <article class="arch fr tl rv" style="transition-delay:${idx * 0.14}s">
+          <div class="arch-media">
+            <div class="slot-hint">Drop Photo<span><code>${a.slotLabel}</code></span></div>
+            ${a.images.map(src => `<img data-src="${src}" alt="${a.title}">`).join("")}
+          </div>
+          <div class="sc"></div>
+          <div class="n">${a.roman}</div>
+          <h3>${a.title}</h3>
+          <p>${a.desc}</p>
+          <button class="btn" data-r="${a.route}" type="button">Enter</button>
+        </article>
+      `).join("");
+      archesEl.querySelectorAll(".arch-media").forEach(wireStack);
+
+      const cinemaEl = $("#cinema-wrap");
+      if (FEST_CONFIG.themeVideoUrl) {
+        cinemaEl.innerHTML = `
+          <div class="cinema-stage">
+            <iframe src="${FEST_CONFIG.themeVideoUrl}" title="Visions Pralay Theme Reveal"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>`;
+      } else {
+        cinemaEl.innerHTML = `
+          <div class="cinema-stage cinema-placeholder">
+            <div class="eb">Official Theme Reveal · 2026–27</div>
+            <h3 class="metal mw">Pralay: The Beginning Beyond The End</h3>
+            <p>Insert your YouTube embed link inside <code>FEST_CONFIG.themeVideoUrl</code> in <strong>v.html</strong> to activate the theme reveal film here.</p>
+          </div>`;
+      }
+
+      const taleEl = $("#tale-cards");
+      taleEl.innerHTML = FEST_CONFIG.taleSections.map(sec => `
+        <article class="fr rv">
+          <div class="tale-stack">
+            <div class="slot-hint">Drop Tale Photo(s)<span><code>${sec.slotLabel}</code></span></div>
+            ${sec.images.map(src => `<img data-src="${src}" alt="${sec.title}">`).join("")}
+          </div>
+          <h3>${sec.title}</h3>
+          ${sec.paragraphs.map(p => `<p>${p}</p>`).join("")}
+        </article>
+      `).join("");
+      taleEl.querySelectorAll(".tale-stack").forEach(wireStack);
+
+      const partnersEl = $("#partners-grid");
+      partnersEl.innerHTML = FEST_CONFIG.partners.map(sp => `
+        <div class="fr cd tl rv">
+          <div class="sp-logo-box">
+            <div class="slot-hint">Logo<span><code>${sp.logo}</code></span></div>
+            <img data-src="${sp.logo}" alt="${sp.name}">
+          </div>
+          <div class="eb">${sp.tier}</div>
+          <h3>${sp.name}</h3>
+          <p>${sp.desc}</p>
+          ${sp.url ? `<a class="btn" href="${sp.url}" target="_blank" rel="noopener">Visit Partner</a>` : ""}
+        </div>
+      `).join("");
+      partnersEl.querySelectorAll(".sp-logo-box").forEach(wireStack);
+
+      const teamEl = $("#team-grid");
+      teamEl.innerHTML = FEST_CONFIG.team.map(tm => `
+        <div class="fr cd tl rv">
+          <div class="tm-avatar">
+            <div class="n" style="font-size:1.5rem;">${tm.roman}</div>
+            <img data-src="${tm.photo}" alt="${tm.name}">
+          </div>
+          <div class="eb">${tm.role}</div>
+          <h3>${tm.name}</h3>
+          <p>${tm.desc}</p>
+          <span class="hn" style="margin-top:.8rem;color:var(--mu);">${tm.photo}</span>
+        </div>
+      `).join("");
+      teamEl.querySelectorAll(".tm-avatar").forEach(box => {
+        const img = box.querySelector("img[data-src]");
+        img.onerror = () => img.remove();
+        img.src = img.dataset.src;
+      });
+
+      function go(r) {
+        $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + r));
+        $$(".nl[data-r]").forEach(b => b.classList.toggle("act", b.dataset.r === r));
+        $("#dr").classList.remove("open");
+        $("#tg").setAttribute("aria-expanded", "false");
+        home = r === "home";
+        scrollTo({ top: 0, behavior: "instant" });
+        wire($("#v-" + r));
+      }
+
+      document.addEventListener("click", e => {
+        const b = e.target.closest("[data-r]");
+        if (b) { e.preventDefault(); go(b.dataset.r); }
+      });
+
+      $("#tg").onclick = () => {
+        const open = $("#dr").classList.toggle("open");
+        $("#tg").setAttribute("aria-expanded", String(open));
+      };
+      $("#ddb").onclick = e => { e.stopPropagation(); $("#dd").classList.toggle("open"); };
+      document.addEventListener("click", () => $("#dd").classList.remove("open"));
+
+      if (!RM) {
+        $(".hero").addEventListener("pointermove", e => {
+          $("#logo").style.transform = `translate3d(${(e.clientX / innerWidth - .5) * 16}px,${(e.clientY / innerHeight - .5) * 10}px,0)`;
+        });
+      }
+
+      const G = [["d1", "Elims Day 1"], ["d2", "Elims Day 2"], ["fin", "Grand Finale"]];
+      function renderEvents(f) {
+        $("#ev").innerHTML = G.filter(g => f === "all" || g[0] === f).map(g => `
+          <h3 class="metal rv">${g[1]}</h3>
+          <div class="eg">
+            ${FEST_CONFIG.events.filter(ev => ev.day === g[0]).map(ev => `
+              <div class="fc tl rv" tabindex="0" role="button" aria-label="${ev.title}: tap to flip">
+                <div class="fi">
+                  <div class="ff fr">
+                    <div class="bn sc" style="background-color:hsl(${ev.hue} 70% 12%)">
+                      <img data-src="${ev.img}" alt="${ev.title}">
+                      <span>${ev.cat}</span>
+                    </div>
+                    <div class="fb2">
+                      <div>
+                        <h4>${ev.title}</h4>
+                        <div>${ev.time}<br>${ev.venue}</div>
+                      </div>
+                      <div class="hn">Tap to unveil ↻</div>
+                    </div>
+                  </div>
+                  <div class="fb fr">
+                    <div>
+                      <h5>Details</h5>
+                      <p>${ev.desc}</p>
+                      <p><b>ELIGIBILITY</b> ${ev.elig}</p>
+                      <p><b>PRIZES</b> ${ev.prize}</p>
+                    </div>
+                    <div class="hn" style="color:var(--g)">Valid College ID mandatory</div>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `).join("");
+
+        $$("#ev .bn img[data-src]").forEach(img => {
+          img.onerror = () => img.remove();
+          img.src = img.dataset.src;
+        });
+
+        $$("#ev .fc").forEach(c => {
+          c.onclick = () => c.classList.toggle("flip");
+          c.onkeydown = e => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.classList.toggle("flip"); }
+          };
+        });
+        wire($("#ev"));
+      }
+
+      $$(".pill").forEach(b => {
+        b.onclick = () => {
+          $$(".pill").forEach(x => x.classList.toggle("act", x === b));
+          renderEvents(b.dataset.f);
+        };
+      });
+      renderEvents("all");
+      wire(document);
+
+      const rules = [
+        "A valid College ID for the current academic year is mandatory for entry.",
+        "Proper, decent dress code must be followed inside the premises.",
+        "No crop tops without jackets, ripped jeans, low-waist attire, shorts or dresses above the knee.",
+        "No pointed heels, vests or hazardous accessories.",
+        "No vulgarity or obscenity in any stage or off-stage event.",
+        "Smoking, alcohol, tobacco or drugs in any form are strictly prohibited.",
+        "Power banks, chargers, sprays, lighters, deodorants and sharp objects are not allowed.",
+        "Outside eatables, water bottles, paints and polythene are restricted.",
+        "Valuables are at your own risk; Team Visions and management are not liable for loss.",
+        "Judges' and Organizing Committee decisions are final."
+      ];
+      const br = [
+        "<b>Festival:</b> SIES Visions 2026–27 — Pralay: The Beginning Beyond The End.",
+        "<b>Eligibility:</b> Junior &amp; Degree College students with valid College ID.",
+        "<b>Contingent Leaders:</b> Register your contingent to earn cross-realm PR points.",
+        "<b>Reporting:</b> Report 45 minutes before your slot.",
+        "<b>Scoring:</b> 1st +500, 2nd +300, 3rd +150, Participation +50.",
+        "<b>Audio &amp; Props:</b> Submit tracks 48 hours prior; fire, water and glass props are prohibited."
+      ];
+
+      const om = (t, l) => {
+        $("#mt").textContent = t;
+        $("#mb").innerHTML = l.map(i => `<li>${i}</li>`).join("");
+        $("#mo").classList.add("open");
+      };
+      const cm = () => $("#mo").classList.remove("open");
+
+      $("#rules").onclick = () => om("Rules & Regulations", rules);
+      $("#broch").onclick = () => {
+        if (FEST_CONFIG.brochurePdf) window.open(FEST_CONFIG.brochurePdf, "_blank", "noopener");
+        else om("Pralay Brochure", br);
+      };
+      $("#mx").onclick = cm;
+      $("#mo").onclick = e => { if (e.target.id === "mo") cm(); };
+      addEventListener("keydown", e => e.key === "Escape" && cm());
+
+      /* =========================================================
+         SCULPTED NAUTILUS SHELL + OCEAN-BLENDED GLSL SHADER
+         ========================================================= */
+      function createSculptedShellGeometry() {
+        const turns = 3.1 * Math.PI;
+        const segU = 240;
+        const segV = 40;
+        const positions = [];
+        const coords = [];
+        const indices = [];
+
+        for (let i = 0; i <= segU; i++) {
+          const u = i / segU;
+          const theta = u * turns;
+          const spiralR = 0.09 * Math.exp(0.25 * theta);
+          const scallop = 1.0 + 0.14 * Math.sin(theta * 14.0);
+          const tubeR = spiralR * 0.56 * scallop;
+          const cx = spiralR * Math.cos(theta);
+          const cy = spiralR * Math.sin(theta);
+
+          for (let j = 0; j <= segV; j++) {
+            const v = j / segV;
+            const phi = (v - 0.5) * Math.PI * 1.55;
+            const rib = 1.0 + 0.09 * Math.cos(phi * 16.0 + theta * 2.0);
+            const radialOffset = Math.cos(phi) * tubeR * rib;
+            const depthOffset = Math.sin(phi) * tubeR * 0.72 * rib;
+
+            const px = cx + Math.cos(theta) * radialOffset;
+            const py = cy + Math.sin(theta) * radialOffset;
+            const pz = depthOffset + (u - 0.5) * 0.14;
+
+            positions.push(px, py, pz);
+            coords.push(u, v);
+          }
+        }
+
+        for (let i = 0; i < segU; i++) {
+          for (let j = 0; j < segV; j++) {
+            const a = i * (segV + 1) + j;
+            const b = a + segV + 1;
+            indices.push(a, b, a + 1, b, b + 1, a + 1);
+          }
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+        geo.setAttribute("aUv", new THREE.Float32BufferAttribute(coords, 2));
+        geo.setIndex(indices);
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      function gl() {
+        const cv = $("#gl");
+        const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+        R.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+
+        const S = new THREE.Scene();
+        const C = new THREE.PerspectiveCamera(45, 1, .1, 60);
+        C.position.z = 7;
+
+        const U = {
+          uT: { value: 0 },
+          uD: { value: 0 },
+          uR: { value: new THREE.Vector2(1, 1) },
+          uM: { value: new THREE.Vector2() }
+        };
+
+        const bg = new THREE.Mesh(
+          new THREE.PlaneGeometry(2, 2),
+          new THREE.ShaderMaterial({
+            uniforms: U,
+            depthTest: false,
+            depthWrite: false,
+            vertexShader: "varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,.9999,1.);}",
+            fragmentShader: `precision highp float;varying vec2 vUv;uniform float uT,uD;uniform vec2 uR,uM;
+              float cs(vec2 p){float v=0.;vec2 q=p;for(int i=0;i<3;i++){q+=vec2(sin(q.y*1.5+uT*.5),cos(q.x*1.3-uT*.4))*.5;v+=pow(1.-abs(sin(q.x*2.1)+sin(q.y*2.1))*.5,8.);}return v;}
+              void main(){vec2 uv=vUv,p=(uv-.5)*vec2(uR.x/uR.y,1.);float d=uD+(1.-uv.y)*.3;
+              vec3 col=mix(vec3(0.,.3,.4),vec3(.01,.1,.2),smoothstep(0.,.45,d));col=mix(col,vec3(.004,.016,.04),smoothstep(.3,1.,d));
+              float k=p.x-p.y*.5+uM.x*.15,ry=(sin(k*10.+uT*.2)*.5+.5)*(sin(k*23.-uT*.15)*.5+.5);float lit=max(0.,1.-uD*1.8);
+              col+=vec3(.1,.6,.65)*ry*.24*lit*smoothstep(-.4,.5,uv.y);col+=vec3(.2,.9,.85)*cs(p*2.+vec2(uM.x,uT*.05))*.08*max(0.,1.-uD*2.2)*uv.y;
+              col*=1.-dot(p,p)*.55;gl_FragColor=vec4(col,1.);}`
+          })
+        );
+        bg.frustumCulled = false;
+        bg.renderOrder = -1;
+        S.add(bg);
+
+        const shellGeo = createSculptedShellGeometry();
+        const shellMat = new THREE.ShaderMaterial({
+          uniforms: {
+            uT: U.uT,
+            uD: U.uD
+          },
+          transparent: true,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          blending: THREE.NormalBlending,
+          vertexShader: `
+            attribute vec2 aUv;
+            varying vec2 vUv;
+            varying vec3 vNormalView;
+            varying vec3 vPosView;
+            varying vec3 vLocalPos;
+            void main() {
+              vUv = aUv;
+              vLocalPos = position;
+              vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+              vPosView = -mvPosition.xyz;
+              vNormalView = normalize(normalMatrix * normal);
+              gl_Position = projectionMatrix * mvPosition;
+            }
+          `,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vUv;
+            varying vec3 vNormalView;
+            varying vec3 vPosView;
+            varying vec3 vLocalPos;
+            uniform float uT;
+            uniform float uD;
+
+            void main() {
+              vec3 N = normalize(vNormalView);
+              vec3 V = normalize(vPosView);
+              float ndotv = abs(dot(N, V));
+              float fresnel = pow(1.0 - ndotv, 2.2);
+
+              float rad = length(vLocalPos.xy);
+              float ang = atan(vLocalPos.y, vLocalPos.x);
+              float spiralWave = sin(ang * 3.0 - log(max(rad, 0.04)) * 11.0 + uT * 1.1) * 0.5 + 0.5;
+              float ribPulse = abs(sin(vUv.x * 88.0)) * abs(cos(vUv.y * 12.56637));
+
+              vec3 abyssBlue = vec3(0.02, 0.16, 0.34);
+              vec3 cyanGlow  = vec3(0.30, 0.93, 0.91);
+              vec3 warmGold  = vec3(0.91, 0.72, 0.35);
+
+              vec3 baseCol = mix(abyssBlue, cyanGlow, smoothstep(0.15, 0.95, spiralWave) * 0.65 + ribPulse * 0.25);
+              baseCol = mix(baseCol, warmGold, pow(ribPulse, 3.0) * 0.55 + fresnel * 0.28);
+
+              float edgeFade = smoothstep(0.0, 0.14, vUv.x) * smoothstep(1.0, 0.88, vUv.x);
+              float rimBlend = mix(0.55, 0.88, clamp(ndotv * 0.7 + fresnel * 0.45, 0.0, 1.0));
+              float depthDim = mix(0.86, 0.52, clamp(uD * 0.75, 0.0, 1.0));
+              float alpha = edgeFade * rimBlend * depthDim;
+
+              vec3 glow = baseCol * (0.85 + 0.35 * sin(uT * 1.4 + rad * 4.0));
+              gl_FragColor = vec4(glow, alpha);
+            }
+          `
+        });
+
+        const sh = new THREE.Group();
+        sh.add(new THREE.Mesh(shellGeo, shellMat));
+        S.add(sh);
+
+        const M = 700, pa = new Float32Array(M * 3);
+        for (let i = 0; i < M; i++) {
+          pa[i * 3] = (Math.random() - .5) * 22;
+          pa[i * 3 + 1] = (Math.random() - .5) * 14;
+          pa[i * 3 + 2] = Math.random() * 10 - 5;
+        }
+        const c2 = document.createElement("canvas");
+        c2.width = c2.height = 32;
+        const x = c2.getContext("2d");
+        const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+        gr.addColorStop(0, "#fff");
+        gr.addColorStop(.3, "#7ffcf0aa");
+        gr.addColorStop(1, "#0000");
+        x.fillStyle = gr;
+        x.fillRect(0, 0, 32, 32);
+
+        const pg = new THREE.BufferGeometry();
+        pg.setAttribute("position", new THREE.BufferAttribute(pa, 3));
+        const pts = new THREE.Points(pg, new THREE.PointsMaterial({
+          size: .16, map: new THREE.CanvasTexture(c2), transparent: true,
+          opacity: .75, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        S.add(pts);
+
+        function rs() {
+          const w = innerWidth, h = innerHeight;
+          R.setSize(w, h, false);
+          C.aspect = w / h;
+          C.updateProjectionMatrix();
+          U.uR.value.set(w, h);
+        }
+        rs();
+        addEventListener("resize", rs);
+
+        let sp = 0, cx = 0, cy = 0, sc = 1.6, ro = 0, t0 = performance.now(), raf = null;
+        function loop() {
+          const t = (performance.now() - t0) / 1000;
+          const H = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+          const p = scrollY / H, asp = C.aspect;
+          const tgt = home ? Math.min(1, scrollY / (innerHeight * .8)) : 1;
+          sp += (tgt - sp) * .06;
+
+          const hw = 2.9 * asp * (asp < 1 ? .55 : .8);
+          cx += ((sp * hw) - cx) * .08;
+          cy += ((-.1 * sp + Math.sin(t * .4) * .12 - p * .6) - cy) * .08;
+          sc += ((1.35 - sp * .55) - sc) * .08;
+
+          sh.position.set(cx, cy, -1.6 + sp * 2);
+          sh.scale.setScalar(sc * 0.96);
+          if (!RM) ro += 0.0018;
+          sh.rotation.set(-0.35 + my * 0.45, mx * 0.8 + Math.sin(t * 0.3) * 0.14, ro);
+
+          for (let i = 0; i < M; i++) {
+            if (!RM) pa[i * 3 + 1] += .004 + (i % 5) * .0012;
+            if (pa[i * 3 + 1] > 7) pa[i * 3 + 1] = -7;
+          }
+          pg.attributes.position.needsUpdate = true;
+          pts.rotation.y = mx * .08;
+
+          C.position.x += (mx * .6 - C.position.x) * .04;
+          C.position.y += (-my * .4 - C.position.y) * .04;
+          C.lookAt(0, 0, 0);
+
+          U.uT.value = t;
+          U.uD.value = p;
+          U.uM.value.set(mx, my);
+          $("#dm").textContent = "− " + Math.round(p * 11000).toLocaleString() + " m";
+          R.render(S, C);
+          raf = requestAnimationFrame(loop);
+        }
+
+        raf = requestAnimationFrame(loop);
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && raf) { cancelAnimationFrame(raf); raf = null; }
+          else if (!document.hidden && !raf) raf = requestAnimationFrame(loop);
+        });
+      }
+
+      addEventListener("load", () => {
+        if (window.THREE) {
+          try { gl(); } catch (e) { console.warn("WebGL unavailable", e); }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
