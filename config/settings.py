@@ -16,12 +16,20 @@ def configured_path(name, default):
 
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-visions-development-key")
-DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_URL"))
+DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1" and not IS_VERCEL
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
     if host.strip()
 ]
+for vercel_host in (
+    os.environ.get("VERCEL_URL"),
+    os.environ.get("VERCEL_BRANCH_URL"),
+    os.environ.get("VERCEL_PROJECT_PRODUCTION_URL"),
+):
+    if vercel_host and vercel_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(vercel_host)
 
 INSTALLED_APPS = [
     "django.contrib.staticfiles",
