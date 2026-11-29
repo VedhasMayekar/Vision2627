@@ -89,7 +89,7 @@ async def _async_stream_chat(message, history):
         event = await next_event()
         if event is sentinel:
             break
-        yield _encode_event(event)
+        yield event
 
 
 @require_POST
