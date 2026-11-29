@@ -98,6 +98,35 @@ class ChatbotApiTests(SimpleTestCase):
         )
         generate_answer_stream.assert_called_once()
 
+    @override_settings(GROQ_API_KEY="test-groq-key")
+    @patch("chatbot.views.generate_answer_stream")
+    def test_chat_stream_reports_unexpected_failure(self, generate_answer_stream):
+        def broken_stream(message, history):
+            yield {"type": "status", "text": "Thinking about your question…"}
+            raise RuntimeError("unexpected stream failure")
+
+        generate_answer_stream.side_effect = broken_stream
+        with self.assertLogs("chatbot.views", level="ERROR"):
+            response = self.client.post(
+                reverse("chatbot:chat"),
+                data=json.dumps({"message": "Show event categories"}),
+                content_type="application/json",
+            )
+            events = _read_stream_events(response)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            events,
+            [
+                {"type": "status", "text": "Thinking about your question…"},
+                {
+                    "type": "error",
+                    "error": "An unexpected error occurred while generating the answer. Please try again.",
+                }
+            ],
+        )
+        generate_answer_stream.assert_called_once()
+
     @patch("chatbot.services._get_vector_store")
     @patch("chatbot.services._get_agent")
     def test_generate_answer_stream_emits_status_tokens_and_clean_final_answer(

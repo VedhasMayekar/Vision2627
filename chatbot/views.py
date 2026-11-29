@@ -69,6 +69,14 @@ def _stream_chat(message, history):
     except ChatbotSetupError as error:
         logger.warning("Chatbot setup is incomplete: %s", error)
         yield _encode_event({"type": "error", "error": str(error)})
+    except Exception:
+        logger.exception("Unexpected chatbot stream failure.")
+        yield _encode_event(
+            {
+                "type": "error",
+                "error": "An unexpected error occurred while generating the answer. Please try again.",
+            }
+        )
 
 
 @require_POST
