@@ -6,9 +6,15 @@ from django.core.cache import cache
 from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
 from groq import APIError as GroqAPIError
+from langgraph.errors import GraphRecursionError
 
-from .exceptions import ChatbotProviderError
-from .services import _clean_answer, generate_answer, generate_answer_stream
+from .exceptions import ChatbotProviderError, ChatbotSetupError
+from .services import (
+    GRAPH_RECURSION_LIMIT,
+    _clean_answer,
+    generate_answer,
+    generate_answer_stream,
+)
 
 
 def _read_stream_events(response):
@@ -122,7 +128,7 @@ class ChatbotApiTests(SimpleTestCase):
                 {
                     "type": "error",
                     "error": "An unexpected error occurred while generating the answer. Please try again.",
-                }
+                },
             ],
         )
         generate_answer_stream.assert_called_once()
@@ -163,6 +169,30 @@ class ChatbotApiTests(SimpleTestCase):
         self.assertEqual(events[-1], {"type": "done", "text": "Fees\nTĀLAM costs ₹100."})
         get_vector_store.assert_called_once_with()
         get_agent.assert_called_once_with(get_vector_store.return_value)
+        self.assertEqual(
+            graph.stream.call_args.kwargs["config"]["recursion_limit"],
+            GRAPH_RECURSION_LIMIT,
+        )
+
+    @patch("chatbot.services._get_vector_store")
+    @patch("chatbot.services._get_agent")
+    def test_generate_answer_stream_reports_graph_recursion_limit(
+        self,
+        get_agent,
+        get_vector_store,
+    ):
+        graph = get_agent.return_value
+        graph.stream.side_effect = GraphRecursionError("recursion limit reached")
+
+        with self.assertRaisesRegex(ChatbotSetupError, "too many steps"):
+            list(generate_answer_stream("Show event categories", []))
+
+        self.assertEqual(
+            graph.stream.call_args.kwargs["config"]["recursion_limit"],
+            GRAPH_RECURSION_LIMIT,
+        )
+        get_vector_store.assert_called_once_with()
+        get_agent.assert_called_once_with(get_vector_store.return_value)
 
     @patch("chatbot.services._get_vector_store")
     @patch("chatbot.services._get_agent")
@@ -179,3 +209,7 @@ class ChatbotApiTests(SimpleTestCase):
 
         get_vector_store.assert_called_once_with()
         get_agent.assert_called_once_with(get_vector_store.return_value)
+        self.assertEqual(
+            graph.invoke.call_args.kwargs["config"]["recursion_limit"],
+            GRAPH_RECURSION_LIMIT,
+        )

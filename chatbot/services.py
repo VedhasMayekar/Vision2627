@@ -20,6 +20,7 @@ from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_google_genai._common import GoogleGenerativeAIError
 from langchain_groq import ChatGroq
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langgraph.errors import GraphRecursionError
 from langgraph.graph import START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 from pypdf import PdfReader
@@ -33,6 +34,7 @@ CHUNK_SIZE = 1_200
 CHUNK_OVERLAP = 180
 INDEX_VERSION = 1
 EMBEDDING_BATCH_SIZE = 10
+GRAPH_RECURSION_LIMIT = 25
 SYSTEM_PROMPT = """You are the official SIES Visions 2026–27 PRALAY event guide.
 Use the search_pralay_pdf tool for questions about events, fees, dates, eligibility,
 participants, team sizes, rounds, equipment, submissions, and rules. Answer only
@@ -285,7 +287,6 @@ def _get_agent(vector_store):
             temperature=0,
             max_tokens=1_024,
             timeout=30,
-            max_retries=0,
             streaming=True,
         ).bind_tools([retrieval_tool])
 
@@ -363,8 +364,13 @@ def generate_answer(message, history):
         graph = _get_agent(vector_store)
         result = graph.invoke(
             {"messages": _conversation_messages(message, history)},
-            config={"recursion_limit": 8},
+            config={"recursion_limit": GRAPH_RECURSION_LIMIT},
         )
+    except GraphRecursionError as error:
+        raise ChatbotSetupError(
+            "The chatbot needed too many steps to complete this response. "
+            "Please try a more specific question."
+        ) from error
     except (GroqAPIError, RequestError) as error:
         raise ChatbotProviderError(_provider_error_message(error)) from error
 
@@ -387,7 +393,7 @@ def generate_answer_stream(message, history):
 
         for chunk, metadata in graph.stream(
             {"messages": _conversation_messages(message, history)},
-            config={"recursion_limit": 8},
+            config={"recursion_limit": GRAPH_RECURSION_LIMIT},
             stream_mode="messages",
         ):
             if metadata.get("langgraph_node") != "agent":
@@ -411,5 +417,10 @@ def generate_answer_stream(message, history):
         if not answer:
             raise ChatbotSetupError("The chatbot did not return a readable response. Please try again.")
         yield {"type": "done", "text": answer}
+    except GraphRecursionError as error:
+        raise ChatbotSetupError(
+            "The chatbot needed too many steps to complete this response. "
+            "Please try a more specific question."
+        ) from error
     except (GroqAPIError, RequestError) as error:
         raise ChatbotProviderError(_provider_error_message(error)) from error
