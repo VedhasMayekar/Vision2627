@@ -381,8 +381,8 @@
       overflow: hidden; display: flex; flex-direction: column;
     }
     .fb {
-      transform: rotateY(180deg); padding: 2rem; justify-content: space-between;
-      overflow-y: auto; overscroll-behavior: contain; background: linear-gradient(160deg, #0a2a40, #020a14);
+      transform: rotateY(180deg); padding: 2rem; justify-content: flex-start; gap: .75rem;
+      overflow: hidden; background: linear-gradient(160deg, #0a2a40, #020a14);
     }
 
     .bn {
@@ -414,7 +414,26 @@
     .event-card-fee { color: var(--g); margin-top: .35rem; }
     .event-card-description { white-space: pre-line; }
     .event-card-fact { color: #b8c9db; }
-    .event-details { align-self: flex-start; margin: .35rem 0 .8rem; }
+    .event-card-content {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+      padding: .2rem .35rem .2rem .1rem;
+    }
+    .event-card-content, .mo #mb {
+      scrollbar-width: thin; scrollbar-color: #4deeea70 transparent;
+    }
+    .event-card-content::-webkit-scrollbar, .mo #mb::-webkit-scrollbar { width: 4px; }
+    .event-card-content::-webkit-scrollbar-track, .mo #mb::-webkit-scrollbar-track { background: transparent; }
+    .event-card-content::-webkit-scrollbar-thumb, .mo #mb::-webkit-scrollbar-thumb {
+      background: #4deeea70; border-radius: 4px;
+    }
+    .event-card-content::-webkit-scrollbar-thumb:hover, .mo #mb::-webkit-scrollbar-thumb:hover {
+      background: var(--c);
+    }
+    .event-details {
+      align-self: center; flex: 0 0 auto; width: min(100%, 20.5rem);
+      margin: 0; padding: .7rem 1rem; text-align: center;
+    }
+    .fb > .hn { align-self: center; flex: 0 0 auto; text-align: center; }
 
     /* =========================================================
        TALE VIEW — CROSSFADING PHOTO STACKS + WIDE CAMPUS PHOTO
@@ -464,8 +483,16 @@
       backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 1.2rem;
     }
     .mo.open { display: flex; }
-    .mo .fr { width: min(740px, 100%); max-height: 86vh; overflow: auto; padding: 2.4rem; }
-    .mo h3 { font-family: var(--d); font-size: 1.6rem; margin-bottom: 1.4rem; }
+    .mo .fr {
+      display: flex; flex-direction: column; width: min(740px, 100%);
+      max-height: 86vh; max-height: 86dvh; overflow: hidden; padding: 2.4rem;
+    }
+    .mo h3 { flex: 0 0 auto; font-family: var(--d); font-size: 1.6rem; margin-bottom: 1.4rem; text-align: center; }
+    .mo #mb {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+      padding: .2rem .45rem;
+    }
+    .mo #mb:focus-visible { outline: 1px solid #4deeea66; outline-offset: 2px; }
     .mo li {
       list-style: none; padding-left: 1.7rem; position: relative; margin-bottom: .8rem;
       font-family: var(--b); font-size: 1.2rem; line-height: 1.45; color: #d3e0ee;
@@ -477,7 +504,10 @@
     }
     .mo li.event-detail-description { white-space: pre-line; }
     .mo li.event-detail-rule { overflow-wrap: anywhere; }
-    .mo .btn { margin-top: 1rem; }
+    .mo .btn {
+      align-self: center; flex: 0 0 auto; width: min(100%, 20.5rem);
+      margin-top: 1rem; text-align: center;
+    }
 
     /* =========================================================
        PRALAY EVENT GUIDE

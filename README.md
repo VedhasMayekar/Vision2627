@@ -60,7 +60,7 @@ generation; Gemini is used only for PDF embeddings.
 The keys are used only by the Django server. The index build uses Gemini
 embeddings and is persisted under `chatbot/data/vector_store/`. To store the
 index elsewhere, set `CHATBOT_VECTOR_STORE_PATH` in `.env`. The chat model
-defaults to `openai/gpt-oss-120b`; `CHATBOT_MODEL` and
+defaults to `openai/gpt-oss-20b`; `CHATBOT_MODEL` and
 `CHATBOT_EMBEDDING_MODEL` can override the model names. Embedding batches are
 throttled conservatively for Google's free-tier quota; adjust
 `CHATBOT_EMBEDDING_TOKENS_PER_MINUTE` only if your Google project has a

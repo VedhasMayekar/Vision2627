@@ -241,7 +241,7 @@ let home = true;
                     </div>
                   </div>
                   <div class="fb fr">
-                    <div>
+                    <div class="event-card-content">
                       <h5>${escapeHtml(ev.title)}</h5>
                       <p class="event-card-description">${escapeHtml(ev.description)}</p>
                       ${ev.facts.map(fact => `<p class="event-card-fact">${escapeHtml(fact)}</p>`).join("")}
