@@ -10,14 +10,15 @@ from collections import deque
 from pathlib import Path
 
 from django.conf import settings
-from google.genai.errors import APIError as GoogleAPIError
+from groq import APIError as GroqAPIError
 from httpx import RequestError
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_core.tools import tool
-from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_google_genai._common import GoogleGenerativeAIError
+from langchain_groq import ChatGroq
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langgraph.graph import START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
@@ -278,12 +279,11 @@ def _get_agent(vector_store):
             return _cached_graph
 
         retrieval_tool = _create_retrieval_tool(vector_store)
-        model = ChatGoogleGenerativeAI(
+        model = ChatGroq(
             model=settings.CHATBOT_MODEL,
-            google_api_key=settings.GOOGLE_API_KEY,
+            api_key=settings.GROQ_API_KEY,
             temperature=0,
-            thinking_level="low",
-            max_output_tokens=1_024,
+            max_tokens=1_024,
             timeout=30,
             max_retries=0,
             streaming=True,
@@ -342,16 +342,19 @@ def _conversation_messages(message, history):
 
 def _provider_error_message(error):
     details = str(error).lower()
-    if "not_found" in details or "404" in details:
+    status_code = getattr(error, "status_code", None)
+    if status_code == 404 or "not_found" in details or "404" in details:
         return (
-            f"The configured Gemini model '{settings.CHATBOT_MODEL}' is unavailable. "
+            f"The configured Groq model '{settings.CHATBOT_MODEL}' is unavailable. "
             "Set CHATBOT_MODEL in .env to an available model."
         )
-    if "resource_exhausted" in details or "429" in details:
-        return "Google Gemini's request quota is temporarily exhausted. Please wait and try again."
-    if any(term in details for term in ("timeout", "deadline", "unavailable", "503", "504")):
-        return "Google Gemini is temporarily unavailable or timed out. Please try again shortly."
-    return "Google Gemini could not complete the request. Check API access and try again."
+    if status_code == 429 or "429" in details:
+        return "Groq's request limit is temporarily exhausted. Please wait and try again."
+    if status_code in {500, 502, 503, 504} or any(
+        term in details for term in ("timeout", "deadline", "unavailable", "503", "504")
+    ):
+        return "Groq is temporarily unavailable or timed out. Please try again shortly."
+    return "Groq could not complete the request. Check API access and try again."
 
 
 def generate_answer(message, history):
@@ -362,7 +365,7 @@ def generate_answer(message, history):
             {"messages": _conversation_messages(message, history)},
             config={"recursion_limit": 8},
         )
-    except (GoogleGenerativeAIError, GoogleAPIError, RequestError) as error:
+    except (GroqAPIError, RequestError) as error:
         raise ChatbotProviderError(_provider_error_message(error)) from error
 
     for response in reversed(result.get("messages", [])):
@@ -408,5 +411,5 @@ def generate_answer_stream(message, history):
         if not answer:
             raise ChatbotSetupError("The chatbot did not return a readable response. Please try again.")
         yield {"type": "done", "text": answer}
-    except (GoogleGenerativeAIError, GoogleAPIError, RequestError) as error:
+    except (GroqAPIError, RequestError) as error:
         raise ChatbotProviderError(_provider_error_message(error)) from error

@@ -5,7 +5,7 @@ from unittest.mock import patch
 from django.core.cache import cache
 from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
-from google.genai.errors import APIError as GoogleAPIError
+from groq import APIError as GroqAPIError
 
 from .exceptions import ChatbotProviderError
 from .services import _clean_answer, generate_answer, generate_answer_stream
@@ -24,7 +24,7 @@ class ChatbotApiTests(SimpleTestCase):
     def setUp(self):
         cache.clear()
 
-    @override_settings(GOOGLE_API_KEY="test-google-key")
+    @override_settings(GROQ_API_KEY="test-groq-key")
     @patch(
         "chatbot.views.generate_answer_stream",
         return_value=iter(
@@ -68,8 +68,8 @@ class ChatbotApiTests(SimpleTestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("valid JSON", response.json()["error"])
 
-    @override_settings(GOOGLE_API_KEY="")
-    def test_chat_reports_missing_google_api_key(self):
+    @override_settings(GROQ_API_KEY="")
+    def test_chat_reports_missing_groq_api_key(self):
         response = self.client.post(
             reverse("chatbot:chat"),
             data=json.dumps({"message": "List event categories"}),
@@ -77,12 +77,12 @@ class ChatbotApiTests(SimpleTestCase):
         )
 
         self.assertEqual(response.status_code, 503)
-        self.assertIn("GOOGLE_API_KEY", response.json()["error"])
+        self.assertIn("GROQ_API_KEY", response.json()["error"])
 
-    @override_settings(GOOGLE_API_KEY="test-google-key")
+    @override_settings(GROQ_API_KEY="test-groq-key")
     @patch(
         "chatbot.views.generate_answer_stream",
-        side_effect=ChatbotProviderError("The configured Gemini model is unavailable."),
+        side_effect=ChatbotProviderError("The configured Groq model is unavailable."),
     )
     def test_chat_stream_reports_provider_failure(self, generate_answer_stream):
         response = self.client.post(
@@ -94,7 +94,7 @@ class ChatbotApiTests(SimpleTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
             _read_stream_events(response),
-            [{"type": "error", "error": "The configured Gemini model is unavailable."}],
+            [{"type": "error", "error": "The configured Groq model is unavailable."}],
         )
         generate_answer_stream.assert_called_once()
 
@@ -137,11 +137,12 @@ class ChatbotApiTests(SimpleTestCase):
 
     @patch("chatbot.services._get_vector_store")
     @patch("chatbot.services._get_agent")
-    def test_generate_answer_converts_google_api_errors(self, get_agent, get_vector_store):
+    def test_generate_answer_converts_groq_api_errors(self, get_agent, get_vector_store):
         graph = get_agent.return_value
-        graph.invoke.side_effect = GoogleAPIError(
-            504,
-            {"error": {"code": 504, "status": "DEADLINE_EXCEEDED", "message": "deadline expired"}},
+        graph.invoke.side_effect = GroqAPIError(
+            "deadline expired",
+            request=SimpleNamespace(),
+            body={"error": {"code": 504, "message": "deadline expired"}},
         )
 
         with self.assertRaisesRegex(ChatbotProviderError, "temporarily unavailable or timed out"):

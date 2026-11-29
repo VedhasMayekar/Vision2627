@@ -103,9 +103,9 @@ def chat(request):
             {"error": "You have sent too many messages. Please wait a minute and try again."},
             status=429,
         )
-    if not settings.GOOGLE_API_KEY:
+    if not settings.GROQ_API_KEY:
         return JsonResponse(
-            {"error": "The chatbot is not configured yet. Add GOOGLE_API_KEY to the project .env file."},
+            {"error": "The chatbot is not configured yet. Add GROQ_API_KEY to the project .env file."},
             status=503,
         )
 

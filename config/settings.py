@@ -65,7 +65,8 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY", "")
-CHATBOT_MODEL = os.environ.get("CHATBOT_MODEL", "gemini-3.5-flash")
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
+CHATBOT_MODEL = os.environ.get("CHATBOT_MODEL", "openai/gpt-oss-120b")
 CHATBOT_EMBEDDING_MODEL = os.environ.get(
     "CHATBOT_EMBEDDING_MODEL",
     "models/gemini-embedding-001",

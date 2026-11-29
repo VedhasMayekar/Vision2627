@@ -44,27 +44,29 @@ to a comma-separated list of hostnames in the Vercel project environment.
 
 ## Event chatbot
 
-The chatbot is a dedicated Django app using LangChain, LangGraph, Google Gemini,
-and a local Chroma index built from the official event PDF.
+The chatbot is a dedicated Django app using LangChain, LangGraph, Groq, and a
+local Chroma index built from the official event PDF. Groq provides chat
+generation; Gemini is used only for PDF embeddings.
 
 1. The default PDF location is
    `festival/static/festival/assets/PRALAY_Official_Event_Details_with_Support_Contacts.pdf`.
    Set `CHATBOT_PDF_PATH` in `.env` if you put it elsewhere.
-2. Copy `.env.example` to `.env` and set `GOOGLE_API_KEY` to your Google AI
-   Studio API key. Never put the real key in `.env.example`.
+2. Copy `.env.example` to `.env` and set `GROQ_API_KEY` for chat generation and
+   `GOOGLE_API_KEY` for PDF indexing. Never put real keys in `.env.example`.
 3. Install dependencies with `python -m pip install -r requirements.txt`.
 4. Build the local PDF index with `python manage.py index_pralay_pdf`.
 5. Start Django with `python manage.py runserver`.
 
-The API key is used only by the Django server. The index build uses Gemini
-embeddings and is persisted under `chatbot/data/vector_store/`. to store the
-index elsewhere, set `CHATBOT_VECTOR_STORE_PATH` in `.env`. The model defaults
-to `gemini-3.5-flash`; `CHATBOT_MODEL` and `CHATBOT_EMBEDDING_MODEL` can override
-the model names. Embedding batches are throttled conservatively for Google's
-free-tier quota; adjust `CHATBOT_EMBEDDING_TOKENS_PER_MINUTE` only if your
-Google project has a different limit.
-Chat requests use low reasoning effort and a 30-second provider timeout; transient Gemini
-failures are reported as temporary service errors instead of leaving the request hanging.
+The keys are used only by the Django server. The index build uses Gemini
+embeddings and is persisted under `chatbot/data/vector_store/`. To store the
+index elsewhere, set `CHATBOT_VECTOR_STORE_PATH` in `.env`. The chat model
+defaults to `openai/gpt-oss-120b`; `CHATBOT_MODEL` and
+`CHATBOT_EMBEDDING_MODEL` can override the model names. Embedding batches are
+throttled conservatively for Google's free-tier quota; adjust
+`CHATBOT_EMBEDDING_TOKENS_PER_MINUTE` only if your Google project has a
+different limit. Chat requests use a 30-second Groq timeout; transient provider
+failures are reported as temporary service errors instead of leaving the
+request hanging.
 
 ## Static assets
 
