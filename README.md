@@ -38,9 +38,10 @@ with `DEBUG=True`.
 
 The Django settings allow Vercel's exact deployment, branch, and production
 hostnames from `VERCEL_URL`, `VERCEL_BRANCH_URL`, and
-`VERCEL_PROJECT_PRODUCTION_URL`. Django debug mode is disabled on Vercel.
-For a custom domain not included in those values, set `DJANGO_ALLOWED_HOSTS`
-to a comma-separated list of hostnames in the Vercel project environment.
+`VERCEL_PROJECT_PRODUCTION_URL`, along with `visions2627.vercel.app`. Django
+debug mode is disabled on Vercel. For a custom domain not included in those
+values, set `DJANGO_ALLOWED_HOSTS` to a comma-separated list of hostnames in the
+Vercel project environment.
 
 ## Event chatbot
 

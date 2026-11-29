@@ -24,6 +24,7 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 for vercel_host in (
+    "visions2627.vercel.app",
     os.environ.get("VERCEL_URL"),
     os.environ.get("VERCEL_BRANCH_URL"),
     os.environ.get("VERCEL_PROJECT_PRODUCTION_URL"),
