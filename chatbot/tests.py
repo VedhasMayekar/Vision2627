@@ -1,9 +1,10 @@
+import asyncio
 import json
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from django.core.cache import cache
-from django.test import SimpleTestCase, override_settings
+from django.test import AsyncClient, SimpleTestCase, override_settings
 from django.urls import reverse
 from groq import APIError as GroqAPIError
 from langgraph.errors import GraphRecursionError
@@ -52,6 +53,41 @@ class ChatbotApiTests(SimpleTestCase):
         self.assertEqual(response["Content-Type"], "text/event-stream")
         self.assertEqual(
             _read_stream_events(response)[-1],
+            {"type": "done", "text": "TĀLAM costs ₹100 per participant."},
+        )
+        generate_answer_stream.assert_called_once_with("What is the TĀLAM fee?", [])
+
+    @override_settings(GROQ_API_KEY="test-groq-key")
+    @patch(
+        "chatbot.views.generate_answer_stream",
+        return_value=iter(
+            [
+                {"type": "status", "text": "Thinking about your question…"},
+                {"type": "done", "text": "TĀLAM costs ₹100 per participant."},
+            ]
+        ),
+    )
+    def test_asgi_chat_streams_events_asynchronously(self, generate_answer_stream):
+        async def post_and_read():
+            response = await AsyncClient().post(
+                reverse("chatbot:chat"),
+                data=json.dumps({"message": "What is the TĀLAM fee?", "history": []}),
+                content_type="application/json",
+            )
+            events = []
+            async for part in response.streaming_content:
+                events.extend(
+                    json.loads(line[5:].strip())
+                    for line in part.decode("utf-8").splitlines()
+                    if line.startswith("data:")
+                )
+            return response, events
+
+        response, events = asyncio.run(post_and_read())
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            events[-1],
             {"type": "done", "text": "TĀLAM costs ₹100 per participant."},
         )
         generate_answer_stream.assert_called_once_with("What is the TĀLAM fee?", [])

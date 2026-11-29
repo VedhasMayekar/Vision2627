@@ -69,6 +69,10 @@ different limit. Chat requests use a 30-second Groq timeout; transient provider
 failures are reported as temporary service errors instead of leaving the
 request hanging.
 
+On Vercel, the index is built under the writable system temporary directory
+because the deployed application directory is read-only. Vercel's temporary
+storage is ephemeral, so the index may need to be rebuilt after a cold start.
+
 ## Static assets
 
 Place the corresponding source files in `festival/static/festival/assets/`.

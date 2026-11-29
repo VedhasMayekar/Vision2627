@@ -2,8 +2,10 @@ import hashlib
 import json
 import logging
 
+from asgiref.sync import sync_to_async
 from django.conf import settings
 from django.core.cache import cache
+from django.core.handlers.asgi import ASGIRequest
 from django.http import JsonResponse, StreamingHttpResponse
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_POST
@@ -79,6 +81,17 @@ def _stream_chat(message, history):
         )
 
 
+async def _async_stream_chat(message, history):
+    stream = _stream_chat(message, history)
+    sentinel = object()
+    next_event = sync_to_async(lambda: next(stream, sentinel), thread_sensitive=True)
+    while True:
+        event = await next_event()
+        if event is sentinel:
+            break
+        yield _encode_event(event)
+
+
 @require_POST
 @csrf_protect
 def chat(request):
@@ -117,10 +130,12 @@ def chat(request):
             status=503,
         )
 
-    response = StreamingHttpResponse(
-        _stream_chat(message, history),
-        content_type="text/event-stream",
+    stream = (
+        _async_stream_chat(message, history)
+        if isinstance(request, ASGIRequest)
+        else _stream_chat(message, history)
     )
+    response = StreamingHttpResponse(stream, content_type="text/event-stream")
     response["Cache-Control"] = "no-cache"
     response["X-Accel-Buffering"] = "no"
     return response

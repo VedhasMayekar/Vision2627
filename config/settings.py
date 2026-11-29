@@ -1,6 +1,7 @@
 """Django settings for the Visions festival website."""
 
 import os
+import tempfile
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -83,7 +84,11 @@ CHATBOT_PDF_PATH = configured_path(
 )
 CHATBOT_VECTOR_STORE_PATH = configured_path(
     "CHATBOT_VECTOR_STORE_PATH",
-    BASE_DIR / "chatbot" / "data" / "vector_store",
+    (
+        Path(tempfile.gettempdir()) / "visions" / "chatbot" / "vector_store"
+        if IS_VERCEL
+        else BASE_DIR / "chatbot" / "data" / "vector_store"
+    ),
 )
 CHATBOT_RATE_LIMIT_PER_MINUTE = int(os.environ.get("CHATBOT_RATE_LIMIT_PER_MINUTE", "20"))
 CHATBOT_EMBEDDING_TOKENS_PER_MINUTE = int(
