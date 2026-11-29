@@ -3,8 +3,17 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+
+
+def configured_path(name, default):
+    value = Path(os.environ.get(name, str(default)))
+    return value if value.is_absolute() else BASE_DIR / value
+
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-visions-development-key")
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
@@ -17,11 +26,13 @@ ALLOWED_HOSTS = [
 INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "festival.apps.FestivalConfig",
+    "chatbot.apps.ChatbotConfig",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -32,7 +43,9 @@ TEMPLATES = [
         "DIRS": [],
         "APP_DIRS": True,
         "OPTIONS": {
-            "context_processors": [],
+            "context_processors": [
+                "django.template.context_processors.csrf",
+            ],
         },
     },
 ]
@@ -42,5 +55,36 @@ ASGI_APPLICATION = "config.asgi.application"
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY", "")
+CHATBOT_MODEL = os.environ.get("CHATBOT_MODEL", "gemini-3.5-flash")
+CHATBOT_EMBEDDING_MODEL = os.environ.get(
+    "CHATBOT_EMBEDDING_MODEL",
+    "models/gemini-embedding-001",
+)
+CHATBOT_PDF_PATH = configured_path(
+    "CHATBOT_PDF_PATH",
+    BASE_DIR
+    / "festival"
+    / "static"
+    / "festival"
+    / "assets"
+    / "PRALAY_Official_Event_Details_with_Support_Contacts.pdf",
+)
+CHATBOT_VECTOR_STORE_PATH = configured_path(
+    "CHATBOT_VECTOR_STORE_PATH",
+    BASE_DIR / "chatbot" / "data" / "vector_store",
+)
+CHATBOT_RATE_LIMIT_PER_MINUTE = int(os.environ.get("CHATBOT_RATE_LIMIT_PER_MINUTE", "20"))
+CHATBOT_EMBEDDING_TOKENS_PER_MINUTE = int(
+    os.environ.get("CHATBOT_EMBEDDING_TOKENS_PER_MINUTE", "8000")
+)
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "visions-pralay-chatbot",
+    }
+}
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

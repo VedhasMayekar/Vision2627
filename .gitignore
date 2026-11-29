@@ -4,3 +4,8 @@ __pycache__/
 venv/
 db.sqlite3
 staticfiles/
+.env
+.env.*
+!.env.example
+chatbot/data/*.pdf
+chatbot/data/vector_store/

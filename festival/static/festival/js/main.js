@@ -1,9 +1,17 @@
 import { FEST_CONFIG, staticAsset } from "./config.js";
 import { initAnimations } from "./animations.js";
 import { startThreeScene } from "./three-scene.js";
+import { initChatbot } from "./chatbot.js";
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
+const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+})[character]);
 const { RM, wireStack, wire, getPointer } = initAnimations();
 let home = true;
 
@@ -172,56 +180,101 @@ let home = true;
   document.addEventListener("click", () => $("#dd").classList.remove("open"));
 
   if (!RM) {
-    $(".hero").addEventListener("pointermove", e => {
-      $("#logo").style.transform = `translate3d(${(e.clientX / innerWidth - .5) * 16}px,${(e.clientY / innerHeight - .5) * 10}px,0)`;
+    const hero = $(".hero");
+    const logo = $("#logo");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    hero.addEventListener("pointermove", e => {
+      if (innerWidth <= 991 || !finePointer.matches) {
+        logo.style.transform = "";
+        return;
+      }
+      logo.style.transform = `translate3d(${(e.clientX / innerWidth - .5) * 16}px,${(e.clientY / innerHeight - .5) * 10}px,0)`;
     });
   }
 
-  const G = [["d1", "Elims Day 1"], ["d2", "Elims Day 2"], ["fin", "Grand Finale"]];
-  function renderEvents(f) {
-    $("#ev").innerHTML = G.filter(g => f === "all" || g[0] === f).map(g => `
-      <h3 class="metal rv">${g[1]}</h3>
-      <div class="eg">
-        ${FEST_CONFIG.events.filter(ev => ev.day === g[0]).map(ev => `
-          <div class="fc tl rv" tabindex="0" role="button" aria-label="${ev.title}: tap to flip">
-            <div class="fi">
-              <div class="ff fr">
-                <div class="bn sc" style="background-color:hsl(${ev.hue} 70% 12%)">
-                  <img data-src="${staticAsset(ev.img)}" alt="${ev.title}">
-                  <span>${ev.cat}</span>
-                </div>
-                <div class="fb2">
-                  <div>
-                    <h4>${ev.title}</h4>
-                    <div>${ev.time}<br>${ev.venue}</div>
+  function showEventDetails(ev) {
+    $("#mt").textContent = ev.title;
+    const facts = ev.facts.map(fact =>
+      `<li class="event-detail-meta">${escapeHtml(fact)}</li>`
+    ).join("");
+    const rules = ev.rules.map(rule =>
+      `<li class="event-detail-rule">${escapeHtml(rule)}</li>`
+    ).join("");
+    $("#mb").innerHTML = `
+      <li class="event-detail-meta"><b>CATEGORY</b> ${escapeHtml(ev.category)}</li>
+      <li class="event-detail-meta"><b>EVENT TYPE</b> ${escapeHtml(ev.type)}</li>
+      <li class="event-detail-meta"><b>REGISTRATION FEE</b> ${escapeHtml(ev.fee)}</li>
+      ${facts}
+      <li class="event-detail-heading">Description</li>
+      <li class="event-detail-description">${escapeHtml(ev.description)}</li>
+      <li class="event-detail-heading">Rules &amp; Regulations</li>
+      ${rules}`;
+    $("#mo").classList.add("open");
+  }
+
+  function renderEvents(filter) {
+    const categories = filter === "all"
+      ? FEST_CONFIG.eventCategories
+      : FEST_CONFIG.eventCategories.filter(category => category === filter);
+    $("#ev").innerHTML = categories.map(category => `
+      <section class="event-category" aria-label="${escapeHtml(category)} events">
+        <h3 class="metal rv">${escapeHtml(category)}</h3>
+        <div class="eg">
+          ${FEST_CONFIG.events.map((ev, index) => ({ ev, index }))
+            .filter(({ ev }) => ev.category === category)
+            .map(({ ev, index }) => `
+              <article class="fc tl rv" tabindex="0" role="group"
+                aria-label="${escapeHtml(ev.title)}. Press Enter to flip the event card."
+                data-event-index="${index}">
+                <div class="fi">
+                  <div class="ff fr">
+                    <div class="bn sc" style="background-color:hsl(${ev.hue} 70% 12%)">
+                      <span>${escapeHtml(ev.type)}</span>
+                    </div>
+                    <div class="fb2">
+                      <div>
+                        <h4>${escapeHtml(ev.title)}</h4>
+                        <div class="event-card-category">${escapeHtml(ev.category)}</div>
+                        <div class="event-card-fee"><b>Registration fee:</b> ${escapeHtml(ev.fee)}</div>
+                      </div>
+                      <div class="hn">Tap to unveil ↻</div>
+                    </div>
                   </div>
-                  <div class="hn">Tap to unveil ↻</div>
+                  <div class="fb fr">
+                    <div>
+                      <h5>${escapeHtml(ev.title)}</h5>
+                      <p class="event-card-description">${escapeHtml(ev.description)}</p>
+                      ${ev.facts.map(fact => `<p class="event-card-fact">${escapeHtml(fact)}</p>`).join("")}
+                      <p class="event-card-fact"><b>Registration fee:</b> ${escapeHtml(ev.fee)}</p>
+                    </div>
+                    <button class="btn event-details" type="button" data-event-index="${index}">
+                      Full details &amp; rules
+                    </button>
+                    <div class="hn">Tap to return ↻</div>
+                  </div>
                 </div>
-              </div>
-              <div class="fb fr">
-                <div>
-                  <h5>Details</h5>
-                  <p>${ev.desc}</p>
-                  <p><b>ELIGIBILITY</b> ${ev.elig}</p>
-                  <p><b>PRIZES</b> ${ev.prize}</p>
-                </div>
-                <div class="hn" style="color:var(--g)">Valid College ID mandatory</div>
-              </div>
-            </div>
-          </div>
-        `).join("")}
-      </div>
+              </article>
+            `).join("")}
+        </div>
+      </section>
     `).join("");
 
-    $$("#ev .bn img[data-src]").forEach(img => {
-      img.onerror = () => img.remove();
-      img.src = img.dataset.src;
-    });
-
-    $$("#ev .fc").forEach(c => {
-      c.onclick = () => c.classList.toggle("flip");
-      c.onkeydown = e => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.classList.toggle("flip"); }
+    $$("#ev .fc").forEach(card => {
+      const eventIndex = Number(card.dataset.eventIndex);
+      card.onclick = e => {
+        if (e.target.closest(".event-details")) return;
+        card.classList.toggle("flip");
+      };
+      card.onkeydown = e => {
+        if (e.target.closest(".event-details")) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          card.classList.toggle("flip");
+        }
+      };
+      card.querySelector(".event-details").onclick = e => {
+        e.stopPropagation();
+        showEventDetails(FEST_CONFIG.events[eventIndex]);
       };
     });
     wire($("#ev"));
@@ -235,6 +288,7 @@ let home = true;
   });
   renderEvents("all");
   wire(document);
+  initChatbot();
 
   const rules = [
     "A valid College ID for the current academic year is mandatory for entry.",

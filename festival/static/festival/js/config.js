@@ -1,3 +1,5 @@
+import { eventCategories, pralayEvents } from "./events.js";
+
 const staticBase = JSON.parse(document.getElementById("festival-static-base").textContent);
 
 export const FEST_CONFIG = {
@@ -76,17 +78,8 @@ export const FEST_CONFIG = {
           }
         ],
 
-        events: [
-          { day: "d1", cat: "Business Pitching", title: "Share Market Tank", time: "9:00–11:30 AM", venue: "Auditorium", desc: "A pitching arena where teams trade, bluff and survive a market crisis.", elig: "Teams of 2", prize: "Certificates & trophies", img: "assets/events/share-market.jpg", hue: 200 },
-          { day: "d1", cat: "Fine Arts", title: "Rang Riti · Rangoli", time: "9:00 AM–12:00 PM", venue: "Passage", desc: "Freehand rangoli of sacred spirals, symmetry and colour.", elig: "Open to all", prize: "Certificates & trophies", img: "assets/events/rang-riti.jpg", hue: 190 },
-          { day: "d1", cat: "Fine Arts", title: "Canvas Ratha · Painting", time: "9:00 AM–12:30 PM", venue: "Room 4", desc: "Live painting on the theme of Pralay.", elig: "Open to all", prize: "Certificates & trophies", img: "assets/events/canvas-ratha.jpg", hue: 210 },
-          { day: "d1", cat: "Performing Arts", title: "Nakshatra · Group Dance", time: "11:00 AM–2:30 PM", venue: "Room 2", desc: "Elimination round of formations and tidal storytelling.", elig: "Teams of 4–10", prize: "Main Stage finals slot", img: "assets/events/nakshatra.jpg", hue: 185 },
-          { day: "d2", cat: "Media", title: "Pralay Capture · Photowalk", time: "9:30 AM–1:00 PM", venue: "Quadrangle", desc: "Prompt-driven photowalk: light, shadow and a 3-shot story.", elig: "Individual", prize: "Certificates & trophies", img: "assets/events/photowalk.jpg", hue: 205 },
-          { day: "d2", cat: "Performing Arts", title: "Tarana · Solo Singing", time: "11:00 AM–3:00 PM", venue: "Auditorium", desc: "Four live minutes, classical to contemporary.", elig: "Solo, valid College ID", prize: "Trophy & finals slot", img: "assets/events/tarana.jpg", hue: 195 },
-          { day: "d2", cat: "Literary & Quiz", title: "Trivia Arena", time: "1:30–4:00 PM", venue: "AV Room", desc: "Written prelims, then a live buzzer round.", elig: "Teams of 2", prize: "Certificates & trophies", img: "assets/events/trivia.jpg", hue: 215 },
-          { day: "fin", cat: "Flagship Stage", title: "Nakshatra & Tarana Finals", time: "3:30–7:00 PM", venue: "Main Stage", desc: "Top qualifiers clash for the Pralay crown.", elig: "Qualified finalists", prize: "Grand trophy & cash", img: "assets/events/finals.jpg", hue: 40 },
-          { day: "fin", cat: "Flagship Stage", title: "Vogue Abyss · Fashion", time: "5:30–8:00 PM", venue: "Main Stage", desc: "Runway couture of bioluminescence, bronze and rebirth.", elig: "Teams of 8–12", prize: "Grand trophy & Best Designer", img: "assets/events/fashion.jpg", hue: 35 }
-        ],
+        eventCategories,
+        events: pralayEvents,
 
         partners: [
           { tier: "Title Sponsor", name: "Title Partner Slot", desc: "Naming rights, main-stage branding and campus-wide digital integration.", logo: "assets/sponsors/title-sponsor.png", url: "" },
