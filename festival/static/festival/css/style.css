@@ -357,7 +357,10 @@
     .cinema-placeholder h3 { font-size: clamp(1.4rem, 3vw, 2.2rem); margin: .65rem 0; }
     .cinema-placeholder p { font-family: var(--b); font-size: 1.25rem; color: #b8c9db; max-width: 560px; }
 
-    .rl { text-align: center; padding-bottom: 6.5rem; }
+    .rl {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 1rem; text-align: center; padding-bottom: 6.5rem;
+    }
 
     /* =========================================================
        EVENTS VIEW — 3D FLIP CARDS WITH BANNER IMAGES
@@ -592,6 +595,8 @@
       .tale-stack { height: 220px; }
     }
     @media (max-width: 480px) {
+      .rl { flex-direction: column; gap: 1.1rem; }
+      .rl .btn { max-width: calc(100vw - 2rem); }
       .chat-launcher { right: .8rem; bottom: .8rem; }
       .chat-panel {
         right: .65rem; bottom: 4.7rem; width: calc(100vw - 1.3rem);
