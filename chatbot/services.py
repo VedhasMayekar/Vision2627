@@ -256,7 +256,7 @@ def _create_retrieval_tool(vector_store):
     @tool
     def search_pralay_pdf(query: str) -> str:
         """Search the official PRALAY PDF for exact event information and source pages."""
-        documents = vector_store.similarity_search(query, k=5)
+        documents = vector_store.similarity_search(query, k=2)
         if not documents:
             return "No relevant information was found in the official PRALAY PDF."
 
