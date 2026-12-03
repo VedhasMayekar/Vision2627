@@ -8,4 +8,3 @@ staticfiles/
 .env.*
 !.env.example
 chatbot/data/*.pdf
-chatbot/data/vector_store/

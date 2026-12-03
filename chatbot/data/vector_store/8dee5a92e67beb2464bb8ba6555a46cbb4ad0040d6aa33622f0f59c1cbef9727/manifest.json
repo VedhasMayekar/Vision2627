@@ -1,0 +1,7 @@
+{
+  "identity": "8dee5a92e67beb2464bb8ba6555a46cbb4ad0040d6aa33622f0f59c1cbef9727",
+  "version": 1,
+  "embedding_model": "models/gemini-embedding-001",
+  "chunks": 74,
+  "pages": 38
+}

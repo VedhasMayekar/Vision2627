@@ -11,11 +11,16 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background: var(--ink); scroll-behavior: smooth; }
+    html {
+      background: var(--ink); scroll-behavior: smooth;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
     body {
       font-family: var(--f);
       color: var(--tx);
       overflow-x: hidden;
+      scrollbar-width: none; -ms-overflow-style: none;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -653,7 +658,9 @@
     .chat-messages {
       display: flex; flex: 1 1 auto; flex-direction: column; gap: .7rem;
       min-height: 170px; overflow-y: auto; overscroll-behavior: contain; padding: 1rem;
+      scrollbar-width: none; -ms-overflow-style: none;
     }
+    .chat-messages::-webkit-scrollbar { display: none; width: 0; height: 0; }
     .chat-message { max-width: 94%; padding: .65rem .8rem; border: 1px solid #4deeea26; }
     .chat-message p {
       color: #d3e0ee; font: 1rem/1.45 var(--b); white-space: pre-wrap;
@@ -662,6 +669,17 @@
     .chat-message-bot { align-self: flex-start; background: #0b2b3d; }
     .chat-message-user { align-self: flex-end; background: #123647; border-color: #e9b95a44; }
     .chat-message-user p { color: #fff1d2; }
+    .chat-message-status { border-color: #4deeea55; }
+    .chat-message-status p { color: var(--c); }
+    .chat-message-error { border-color: #e9b95a88; }
+    .chat-retry {
+      margin-top: .55rem; padding: .38rem .65rem; border: 1px solid #e9b95a77;
+      color: var(--g); font: .62rem var(--f); letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .chat-retry:hover, .chat-retry:focus-visible {
+      background: var(--g); color: var(--ink); outline: none;
+    }
     .chat-quick-actions { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem .75rem; }
     .chat-quick-actions button {
       padding: .4rem .6rem; border: 1px solid #e9b95a55; color: var(--g);

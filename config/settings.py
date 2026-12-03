@@ -94,12 +94,25 @@ CHATBOT_RATE_LIMIT_PER_MINUTE = int(os.environ.get("CHATBOT_RATE_LIMIT_PER_MINUT
 CHATBOT_EMBEDDING_TOKENS_PER_MINUTE = int(
     os.environ.get("CHATBOT_EMBEDDING_TOKENS_PER_MINUTE", "8000")
 )
+REDIS_URL = os.environ.get("REDIS_URL", "").strip()
 
 CACHES = {
-    "default": {
-        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-        "LOCATION": "visions-pralay-chatbot",
-    }
+    "default": (
+        {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": REDIS_URL,
+            "KEY_PREFIX": "visions-pralay",
+            "OPTIONS": {
+                "socket_connect_timeout": 1,
+                "socket_timeout": 1,
+            },
+        }
+        if REDIS_URL
+        else {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+            "LOCATION": "visions-pralay-chatbot",
+        }
+    ),
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

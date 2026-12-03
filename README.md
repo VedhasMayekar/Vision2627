@@ -45,9 +45,9 @@ Vercel project environment.
 
 ## Event chatbot
 
-The chatbot is a dedicated Django app using LangChain, LangGraph, Groq, and a
-local Chroma index built from the official event PDF. Groq provides chat
-generation; Gemini is used only for PDF embeddings.
+The chatbot is a dedicated Django app using Groq for streamed answer generation,
+Gemini for query embeddings, and a bundled Chroma index plus lightweight BM25
+keyword retrieval for the official event PDF.
 
 1. The default PDF location is
    `festival/static/festival/assets/PRALAY_Official_Event_Details_with_Support_Contacts.pdf`.
@@ -55,23 +55,30 @@ generation; Gemini is used only for PDF embeddings.
 2. Copy `.env.example` to `.env` and set `GROQ_API_KEY` for chat generation and
    `GOOGLE_API_KEY` for PDF indexing. Never put real keys in `.env.example`.
 3. Install dependencies with `python -m pip install -r requirements.txt`.
-4. Build the local PDF index with `python manage.py index_pralay_pdf`.
+4. Build or refresh the PDF index with `python manage.py index_pralay_pdf`.
 5. Start Django with `python manage.py runserver`.
 
-The keys are used only by the Django server. The index build uses Gemini
-embeddings and is persisted under `chatbot/data/vector_store/`. To store the
-index elsewhere, set `CHATBOT_VECTOR_STORE_PATH` in `.env`. The chat model
-defaults to `openai/gpt-oss-20b`; `CHATBOT_MODEL` and
-`CHATBOT_EMBEDDING_MODEL` can override the model names. Embedding batches are
-throttled conservatively for Google's free-tier quota; adjust
-`CHATBOT_EMBEDDING_TOKENS_PER_MINUTE` only if your Google project has a
-different limit. Chat requests use a 30-second Groq timeout; transient provider
-failures are reported as temporary service errors instead of leaving the
-request hanging.
+The keys are used only by the Django server. The generated index and manifest
+are stored under `chatbot/data/vector_store/` and are included in deployments.
+When the official PDF or embedding model changes, rebuild the index locally and
+deploy the updated index files. To use a different local index location, set
+`CHATBOT_VECTOR_STORE_PATH` in `.env`. The chat model defaults to
+`openai/gpt-oss-20b`; `CHATBOT_MODEL` and `CHATBOT_EMBEDDING_MODEL` can override
+the model names. Index-time embedding batches are throttled conservatively for
+Google's free-tier quota; adjust `CHATBOT_EMBEDDING_TOKENS_PER_MINUTE` only if
+your Google project has a different limit.
 
-On Vercel, the index is built under the writable system temporary directory
-because the deployed application directory is read-only. Vercel's temporary
-storage is ephemeral, so the index may need to be rebuilt after a cold start.
+Set `REDIS_URL` to an Upstash Redis connection URL in Vercel's production
+environment. Redis provides shared answer/retrieval caching and atomic
+rate-limiting across serverless instances. The chatbot endpoint deliberately
+returns a configuration error on Vercel if `REDIS_URL` is missing rather than
+falling back to per-instance memory. Local development uses Django's in-memory
+cache when `REDIS_URL` is not set. Vercel copies the packaged index to its
+writable temporary directory once per cold instance; requests do not parse or
+re-embed the PDF. Chat generation uses a 15-second provider timeout and one
+provider retry. Logs report PDF fingerprinting, index loading, embedding,
+retrieval, first-token, and total-stream timings without logging prompts or
+conversation contents.
 
 ## Static assets
 

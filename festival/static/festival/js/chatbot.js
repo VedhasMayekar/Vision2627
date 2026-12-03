@@ -41,7 +41,6 @@ export function initChatbot() {
   };
 
   const cleanAnswer = text => text
-    .replace(/\s*\[PDF\s+p\.[^\]]*(?:\]|$)/gi, "")
     .replace(/^[ \t]{0,3}#{1,6}[ \t]*/gm, "")
     .replace(/\*\*/g, "")
     .replace(/__/g, "")
@@ -51,15 +50,35 @@ export function initChatbot() {
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 
-  const sendMessage = async text => {
+  const appendRetryMessage = (text, query) => {
+    const message = appendMessage("bot", text, "alert");
+    message.classList.add("chat-message-error");
+    const retryButton = document.createElement("button");
+    retryButton.type = "button";
+    retryButton.className = "chat-retry";
+    retryButton.textContent = "Try again";
+    retryButton.addEventListener("click", () => {
+      message.remove();
+      sendMessage(query, true);
+    });
+    message.append(retryButton);
+  };
+
+  const sendMessage = async (text, retry = false) => {
     const query = text.trim();
     if (!query || pending) return;
 
-    appendMessage("user", query);
-    const previousHistory = history.slice(-10);
-    history.push({ role: "user", content: query });
+    let previousHistory = history.slice(-10);
+    const lastHistoryItem = history[history.length - 1];
+    if (retry && lastHistoryItem?.role === "user" && lastHistoryItem?.content === query) {
+      previousHistory = history.slice(0, -1).slice(-10);
+    } else if (!retry) {
+      appendMessage("user", query);
+      history.push({ role: "user", content: query });
+    }
     const status = appendMessage("status", "Thinking about your question…", "status");
     setPending(true);
+    let answerMessage = null;
 
     try {
       const response = await fetch(endpoint, {
@@ -79,7 +98,6 @@ export function initChatbot() {
       }
 
       let rawAnswer = "";
-      let answerMessage = null;
       let completed = false;
       const handleEvent = frame => {
         let eventType = "message";
@@ -133,7 +151,8 @@ export function initChatbot() {
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : "The chatbot service is unavailable.";
-      appendMessage("bot", message);
+      answerMessage?.remove();
+      appendRetryMessage(message, query);
     } finally {
       status.remove();
       setPending(false);
