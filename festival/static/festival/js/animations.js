@@ -67,6 +67,7 @@ export function initAnimations() {
     root.querySelectorAll(".tl:not([data-t])").forEach(el => {
       el.dataset.t = 1;
       el.addEventListener("pointermove", e => {
+        if (el.classList.contains("fc") && e.pointerType === "touch") return;
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - .5;
         const y = (e.clientY - r.top) / r.height - .5;

@@ -7,4 +7,5 @@ app_name = "festival"
 
 urlpatterns = [
     path("", views.index, name="index"),
+    path("developers/", views.developers, name="developers"),
 ]

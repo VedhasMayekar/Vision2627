@@ -12,6 +12,24 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
   '"': "&quot;",
   "'": "&#39;"
 })[character]);
+const EVENT_CARD_IMAGE_PATHS = [
+  "assets/events/poster1.png",
+  "assets/events/poster2.png",
+  "assets/events/poster3.png",
+  "assets/events/poster4.png",
+  "assets/events/poster5.png",
+  "assets/events/poster6.png"
+];
+const EVENT_CARD_IMAGE_ORDER = (() => {
+  const images = EVENT_CARD_IMAGE_PATHS.slice();
+  let seed = 0x5052414c;
+  for (let index = images.length - 1; index > 0; index--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const swapIndex = seed % (index + 1);
+    [images[index], images[swapIndex]] = [images[swapIndex], images[index]];
+  }
+  return images;
+})();
 const { RM, wireStack, wire, getPointer } = initAnimations();
 let home = true;
 
@@ -139,20 +157,34 @@ let home = true;
   partnersEl.querySelectorAll(".sp-logo-box").forEach(wireStack);
 
   const teamEl = $("#team-grid");
-  teamEl.innerHTML = FEST_CONFIG.team.map(tm => `
-    <div class="fr cd tl rv">
-      <div class="tm-avatar">
-        <div class="n" style="font-size:1.5rem;">${tm.roman}</div>
-        <img data-src="${staticAsset(tm.photo)}" alt="${tm.name}">
-      </div>
-      <div class="eb">${tm.role}</div>
-      <h3>${tm.name}</h3>
-      <p>${tm.desc}</p>
-      <span class="hn" style="margin-top:.8rem;color:var(--mu);">${tm.photo}</span>
-    </div>
+  teamEl.innerHTML = FEST_CONFIG.teamSections.map(section => `
+    <section class="team-section ${escapeHtml(section.className)}" aria-labelledby="team-${escapeHtml(section.className)}">
+      <h2 class="team-section-title rv" id="team-${escapeHtml(section.className)}">${escapeHtml(section.title)}</h2>
+      ${section.portfolios.map(portfolio => `
+        <div class="team-portfolio">
+          ${section.showPortfolioHeadings ? `<h3 class="team-portfolio-title rv">${escapeHtml(portfolio.title)}</h3>` : ""}
+          <div class="team-members${portfolio.members.length === 2 ? " team-members--pair" : ""}">
+            ${portfolio.members.map((member, memberIndex) => {
+              const initials = member.name.split(/\s+/).map(part => part[0]).slice(0, 2).join("");
+              return `
+                <article class="team-card fr cd rv" style="--team-stagger-delay:${80 + memberIndex * 90}ms">
+                  <div class="tm-avatar">
+                    <span class="team-initials" aria-hidden="true">${escapeHtml(initials)}</span>
+                    ${FEST_CONFIG.teamPortraitsEnabled ? `<img data-src="${escapeHtml(staticAsset(member.photo))}" alt="${escapeHtml(member.name)}">` : ""}
+                  </div>
+                  <h3>${escapeHtml(member.name)}</h3>
+                  <p class="team-designation">${escapeHtml(member.designation)}</p>
+                  <p class="team-character"><span>Ocean character</span>${escapeHtml(member.character)}</p>
+                  <p class="team-bio">${escapeHtml(member.bio)}</p>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("")}
+    </section>
   `).join("");
-  teamEl.querySelectorAll(".tm-avatar").forEach(box => {
-    const img = box.querySelector("img[data-src]");
+  teamEl.querySelectorAll(".tm-avatar img[data-src]").forEach(img => {
     img.onerror = () => img.remove();
     img.src = img.dataset.src;
   });
@@ -229,6 +261,7 @@ let home = true;
                 <div class="fi">
                   <div class="ff fr">
                     <div class="bn sc" style="background-color:hsl(${ev.hue} 70% 12%)">
+                      <img data-event-image src="${escapeHtml(staticAsset(EVENT_CARD_IMAGE_ORDER[index % EVENT_CARD_IMAGE_ORDER.length]))}" alt="" loading="lazy" decoding="async">
                       <span>${escapeHtml(ev.type)}</span>
                     </div>
                     <div class="fb2">
@@ -258,6 +291,10 @@ let home = true;
         </div>
       </section>
     `).join("");
+
+    $$("#ev .bn img[data-event-image]").forEach(image => {
+      image.onerror = () => image.remove();
+    });
 
     $$("#ev .fc").forEach(card => {
       const eventIndex = Number(card.dataset.eventIndex);

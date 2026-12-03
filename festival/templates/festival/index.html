@@ -41,6 +41,7 @@
       <li><button class="nl" data-r="events">Events</button></li>
       <li><button class="nl" data-r="partners">Partners</button></li>
       <li><button class="nl" data-r="team">The Team</button></li>
+      <li><a class="nl" href="{% url 'festival:developers' %}">Developers</a></li>
     </ul>
 
     <a class="brand" href="#v-home" data-r="home" aria-label="Visions Shell Logo">
@@ -78,6 +79,7 @@
     <button class="nl" data-r="events">Events</button>
     <button class="nl" data-r="partners">Partners</button>
     <button class="nl" data-r="team">The Team</button>
+    <a class="nl" href="{% url 'festival:developers' %}">Developers</a>
     <button class="nl" data-r="tale">The Visionary Tale</button>
     <button class="nl" data-r="contact">Reach Out</button>
   </div>
@@ -192,6 +194,10 @@
                   fill="url(#tagGrad)">THE BEGINNING BEYOND THE END</text>
           </svg>
         </div>
+        <a class="hero-register" href="https://forms.gle/rYamskQ37AsAR54b8"
+          target="_blank" rel="noopener noreferrer">
+          REGISTER NOW <span class="hero-register-arrow" aria-hidden="true">↗</span>
+        </a>
         <a class="sh" href="#arches"><span>Descend</span><i></i></a>
       </section>
 
@@ -257,7 +263,7 @@
     <div class="view" id="v-team">
       <div class="ph">
         <div class="eb">2026–27</div>
-        <h1 class="metal mw">The Team</h1>
+        <h1 class="metal mw rv team-heading">The Team</h1>
         <p>The student-driven committee behind Visions: Pralay.</p>
       </div>
       <div class="gr" id="team-grid"></div>

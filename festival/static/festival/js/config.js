@@ -88,13 +88,196 @@ export const FEST_CONFIG = {
           { tier: "Hospitality & F&B", name: "Stall Partner Slot", desc: "Courtyard stalls and refreshment zones on all festival days.", logo: "assets/sponsors/food-partner.png", url: "" }
         ],
 
-        team: [
-          { roman: "I", role: "Executive Core", name: "Chairperson & Vice-Chairs", desc: "Institutional coordination, festival vision and leadership.", photo: "assets/team/core.jpg" },
-          { roman: "II", role: "Portfolio", name: "Events & Performing Arts", desc: "Rules, judging panels, auditions and main-stage choreography.", photo: "assets/team/events-head.jpg" },
-          { roman: "III", role: "Portfolio", name: "Technical & Web Design", desc: "The Pralay digital experience, portals and audio-visual production.", photo: "assets/team/tech-head.jpg" },
-          { roman: "IV", role: "Portfolio", name: "PR, Marketing & Sponsors", desc: "Inter-collegiate contingents and brand partnerships.", photo: "assets/team/pr-head.jpg" },
-          { roman: "V", role: "Portfolio", name: "Creatives & Fine Arts", desc: "Installations, thematic decor and the Pralay visual identity.", photo: "assets/team/creatives-head.jpg" },
-          { roman: "VI", role: "Portfolio", name: "Logistics & Security", desc: "Venue operations, crowd flow and campus hospitality.", photo: "assets/team/logistics-head.jpg" }
+        teamPortraitsEnabled: false,
+
+        teamSections: [
+          {
+            title: "President",
+            className: "team-section--president",
+            portfolios: [{
+              members: [{
+                name: "Shlok Khatu",
+                designation: "President / Chairperson of PRH",
+                character: "Megalodon",
+                photo: "assets/team/shlok-khatu.jpg",
+                bio: "Like the mighty Megalodon, Shlok believes in making his presence felt, taking on challenges head-on and never backing away when the waters get rough. Being the President of VISIONS has taught him that leadership is not just about taking charge, but also about standing by his team, bringing everyone together and making things happen. With determination and the ability to think on his feet, he navigates challenges and finds a way through every storm. He believes in creating waves that leave a lasting impression rather than simply going with the tide."
+              }]
+            }]
+          },
+          {
+            title: "Vice President",
+            className: "team-section--vice-president",
+            portfolios: [{
+              members: [{
+                name: "Soham Rai",
+                designation: "Vice President",
+                character: "The Nautilus",
+                photo: "assets/team/soham-rai.jpg",
+                bio: "A symbol of evolution, wisdom, adaptability and quiet ambition, the Nautilus reflects Soham's belief that growth is a continuous journey. Every experience adds a new layer of perspective, resilience and purpose. As Vice President of VISIONS 2026–27, he strives to navigate the unpredictable tides of leadership with foresight, turn challenges into stepping stones and bring people together towards a shared vision. In the vast ocean of PRALAY, he represents continuous evolution, finding strength in every new depth and reminding everyone that the greatest journeys are those in which growth never stops."
+              }]
+            }]
+          },
+          {
+            title: "Chairpersons",
+            className: "team-section--chairpersons",
+            showPortfolioHeadings: true,
+            portfolios: [
+              {
+                title: "Finance",
+                members: [{
+                  name: "Swaraj Pradhan",
+                  designation: "Chairperson of Finance",
+                  character: "Octopus",
+                  photo: "assets/team/swaraj-pradhan.jpg",
+                  bio: "Known for its exceptional intelligence, adaptability and ability to navigate complex situations with remarkable precision, the Octopus reflects Swaraj's approach to leadership. He combines strategic thinking with resourcefulness, managing multiple challenges, making calculated decisions and finding solutions when situations become complicated. As Chairperson of Finance, he brings structure to numbers, clarity to planning and strategy to every decision, ensuring that resources are utilised effectively. At PRALAY, he is the mind behind the numbers, turning financial possibilities into reality and ensuring that every big vision has a solid foundation."
+                }]
+              },
+              {
+                title: "Logistics",
+                members: [{
+                  name: "Swara Acharekar",
+                  designation: "Chairperson of Logistics",
+                  character: "The Orca",
+                  photo: "assets/team/swara-acharekar.jpg",
+                  bio: "The Orca represents intelligence, leadership, strategy and strength. Known for its strong sense of community, it leads its pod through coordination and communication. Much like the Orca, Swara believes leadership is about bringing people together and making everyone feel valued. As Chairperson of Logistics, she strives to be adaptable, decisive and meticulous in navigating responsibilities. She believes in leading from within the team rather than simply commanding from above. In the vast ocean of PRALAY, she is the Orca that leads with purpose while standing strong with her pod."
+                }]
+              },
+              {
+                title: "Marketing",
+                members: [{
+                  name: "Harsh",
+                  designation: "Chairperson of Marketing",
+                  character: "Swordfish",
+                  photo: "assets/team/harsh.jpg",
+                  bio: "The Swordfish represents boldness, confidence and determination. Harsh believes in facing every challenge with strength and focus, giving his best in everything he does. Much like a Swordfish moving swiftly through the vast ocean with power and precision, he aims to lead fearlessly, overcome obstacles and inspire those around him. His goal is to turn challenges into opportunities and make a strong, lasting impact on the festival."
+                }]
+              },
+              {
+                title: "Programming",
+                members: [{
+                  name: "Aradhana Gupta",
+                  designation: "Chairperson of Programming",
+                  character: "Manta Ray",
+                  photo: "assets/team/aradhana-gupta.jpg",
+                  bio: "Known for its intelligence, grace and ability to navigate vast waters with effortless precision, the Manta Ray reflects Aradhana's approach to leadership. She balances sharp thinking with an easygoing personality, knowing when to take charge, adapt and make things happen. As Chairperson of Programming, she brings together ideas, people and possibilities, turning a seemingly chaotic mix into something that flows seamlessly. At PRALAY, she is the force behind experiences that are not just planned, but truly come alive."
+                }]
+              }
+            ]
+          },
+          {
+            title: "Vice Chairpersons",
+            className: "team-section--vice-chairpersons",
+            showPortfolioHeadings: true,
+            portfolios: [
+              {
+                title: "Finance",
+                members: [{
+                  name: "Bhavana Ganesh",
+                  designation: "Vice Chairperson of Finance",
+                  character: "The Ocean Tide",
+                  photo: "assets/team/bhavana-ganesh.jpg",
+                  bio: "The Ocean Tide represents steadiness, balance and quiet strength. As Vice Chairperson of Finance, Bhavana strives to bring balance, responsibility and purpose to every financial decision, ensuring that resources flow towards a greater vision. With a calm yet determined approach, she believes that even the smallest contribution can create waves of change. Like the ocean that transforms with every tide, she embraces challenges as opportunities to create something extraordinary."
+                }]
+              },
+              {
+                title: "Logistics",
+                members: [
+                  {
+                    name: "Adarsh Salvi",
+                    designation: "Vice Chairperson of Logistics",
+                    character: "The Flying Fish",
+                    photo: "assets/team/adarsh-salvi.jpg",
+                    bio: "The Flying Fish embodies agility, quick thinking and adaptability. Known for rising above the waves when the waters become challenging, it never allows changing currents to hold it back. Much like Adarsh, it thrives under pressure, tackles unexpected hurdles head-on and finds solutions when plans take an unexpected turn. With a sharp mind and a composed approach, he knows when to adapt, when to act and how to keep things moving. In the unpredictable ocean of PRALAY, he is the Flying Fish: quick to respond, bold enough to rise and always ready to take on the next wave."
+                  },
+                  {
+                    name: "Aryan Sandu",
+                    designation: "Vice Chairperson of Logistics",
+                    character: "The Shark",
+                    photo: "assets/team/aryan-sandu.jpg",
+                    bio: "The Shark symbolises strength, confidence and sharp instincts. It represents a leader who stays alert and fearless even in challenging waters. As Vice Chairperson of Logistics, Aryan believes in leading through teamwork, discipline and quick decision-making, ensuring that his team stands strong through every challenge. In the vast ocean of PRALAY, he is the Shark that leads with courage and protects his crew."
+                  },
+                  {
+                    name: "Shravan Prabhu",
+                    designation: "Vice Chairperson of Logistics",
+                    character: "The Cuttlefish",
+                    photo: "assets/team/shravan-prabhu.jpg",
+                    bio: "The Cuttlefish represents adaptability, intelligence and creativity. Shravan believes in observing his surroundings, adapting to different situations and finding creative ways to approach challenges. Its ability to change colours and patterns reflects his interest in creativity, visual storytelling and exploring different perspectives. As Vice Chairperson of Logistics, handling Photography, Videography and Design, he hopes to capture the essence of VISIONS and contribute to creating experiences that stay with people. In the vast ocean of PRALAY, he is the Cuttlefish, embracing change, finding creativity in the unexpected and adapting to every new beginning."
+                  }
+                ]
+              },
+              {
+                title: "Marketing",
+                members: [
+                  {
+                    name: "Nidhi",
+                    designation: "Vice Chairperson of Marketing",
+                    character: "The Seahorse",
+                    photo: "assets/team/nidhi.jpg",
+                    bio: "The Seahorse represents uniqueness, confidence and determination. Nidhi brings creativity, dedication and fresh perspectives to everything she does. Just as a Seahorse gracefully navigates the vast ocean, she aims to face challenges with patience, handle responsibilities with confidence and turn ideas into action. Her goal is to explore new possibilities, contribute meaningfully to her team and leave a lasting impression."
+                  },
+                  {
+                    name: "Prisha Doshi",
+                    designation: "Vice Chairperson of Marketing",
+                    character: "The Whale",
+                    photo: "assets/team/prisha-doshi.jpg",
+                    bio: "The Whale represents strength, confidence and the ability to make a lasting impact. Prisha believes in thinking big, building meaningful connections and recognising the power of teamwork. Much like a whale commanding attention in the vast ocean, she aims to bring bold ideas, creativity and a strong presence to everything she does. Her goal is to create opportunities, inspire her team and leave a lasting impression."
+                  }
+                ]
+              },
+              {
+                title: "PRH (Publicity, Registration and Hospitality)",
+                members: [
+                  {
+                    name: "Greshi Singh",
+                    designation: "Vice Chairperson of PRH",
+                    character: "The Jellyfish",
+                    photo: "assets/team/greshi-singh.jpg",
+                    bio: "The Jellyfish represents grace, adaptability, creativity and a vibrant spirit. Known for its energetic personality, enthusiastic approach and ability to connect with others, it reflects Greshi's belief in bringing fresh ideas and making every moment count. Much like the Jellyfish, she moves through challenges with ease, adapts to changing situations and carries a unique charm that makes her stand out. As Vice Chairperson of Publicity, Registration and Hospitality, she strives to bring creativity, seamless coordination and boundless energy to the team. She believes leadership is about inspiring others, building strong connections and creating an environment where everyone feels valued. In the vast ocean of PRALAY, she is the Jellyfish that glows with its own light, moves with confidence and adds a little magic to every wave."
+                  },
+                  {
+                    name: "Poorvi Jyoti",
+                    designation: "Vice Chairperson of PRH",
+                    character: "The Starfish",
+                    photo: "assets/team/poorvi-jyoti.jpg",
+                    bio: "The Starfish represents adaptability and the ability to find a way through changing tides. Poorvi brings creativity to everything she does, along with a curious mind that never stops exploring and the determination to emerge stronger from every challenge. Much like its five arms, she embraces different perspectives, builds meaningful connections and brings people together while staying true to herself. She hopes to make waves through her ideas, energy and the connections she creates."
+                  },
+                  {
+                    name: "Rudraa Adiyodi",
+                    designation: "Vice Chairperson of PRH",
+                    character: "The Siren",
+                    photo: "assets/team/rudraa-adiyodi.jpg",
+                    bio: "The Siren represents confidence, adaptability, ambition and influence. Much like the Siren, Rudraa carries a captivating presence, with the ability to connect with people and make her voice heard. As Vice Chairperson of PRH, she believes in bringing people together, building meaningful connections and guiding her team through every tide and challenge. She strives to lead with confidence, take accountability and ensure that every individual feels valued and included. In the vast ocean of PRALAY, she is the Siren who creates waves, inspires her pod and leaves an unforgettable impact wherever she goes."
+                  }
+                ]
+              },
+              {
+                title: "Programming",
+                members: [
+                  {
+                    name: "Ruhi Poojari",
+                    designation: "Vice Chairperson of Programming",
+                    character: "The Lionfish",
+                    photo: "assets/team/ruhi-poojari.jpg",
+                    bio: "The Lionfish represents individuality, creativity and confidence. Ruhi embraces her uniqueness and strives to stand out through her ideas and approach. She carries a mind full of ideas, an eye for unique details and the enthusiasm to turn even the smallest thought into something extraordinary. Much like its vibrant fins, she brings different ideas, perspectives and people together, balancing multiple responsibilities while navigating changing tides. She hopes to make waves through her creativity, leadership and the unforgettable experiences she creates."
+                  },
+                  {
+                    name: "Tanisha Bote",
+                    designation: "Vice Chairperson of Programming",
+                    character: "Bioluminescence",
+                    photo: "assets/team/tanisha-bote.jpg",
+                    bio: "Bioluminescence represents the ability to create light in the darkest depths. Tanisha believes in carving her own path rather than waiting for opportunities to come her way. She welcomes new ideas, explores possibilities and views challenges as opportunities to grow. A curious mind, a willingness to embrace creativity and the determination to turn thoughts into action define her approach. She believes in bringing people together, creating meaningful experiences and making every effort count. Though she may not always be the loudest presence, she hopes to leave a little light wherever she goes."
+                  },
+                  {
+                    name: "Vidhhi Sharma",
+                    designation: "Vice Chairperson of Programming",
+                    character: "The Dolphin",
+                    photo: "assets/team/vidhhi-sharma.jpg",
+                    bio: "The Dolphin represents sociability, curiosity, energy and adaptability. Vidhhi enjoys being around people, exploring new experiences, taking initiative and getting things done. She values creativity, teamwork and the excitement of navigating unexpected situations. As Vice Chairperson of Programming, she hopes to bring the same energy and enthusiasm to everything she does."
+                  }
+                ]
+              }
+            ]
+          }
         ]
       };
 
